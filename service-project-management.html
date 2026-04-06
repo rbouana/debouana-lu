@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion de Projet IT Luxembourg | De Bouana</title>
+  <meta name="description" content="Gestion de projet IT pour entreprises au Luxembourg. Chef de projet externalis&eacute;, m&eacute;thodologie Agile/Scrum, planification, gestion des risques, coordination &eacute;quipes. Livrez vos projets &agrave; temps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔷</text></svg>">
+  <style>
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 12px; margin-bottom: 0.75rem; overflow: hidden; }
+    .faq-question { padding: 1.25rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; }
+    .faq-question:hover { background: #E8EDFF; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 1.25rem; }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 1.25rem 1.25rem; }
+    .faq-item.open .faq-question svg { transform: rotate(180deg); }
+
+    .service-hero { padding: 10rem 0 4rem; background: linear-gradient(135deg, #0028C8 0%, #001a8c 100%); color: #fff; position: relative; overflow: hidden; }
+    .service-hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(136,168,4,0.15) 0%, transparent 70%); border-radius: 50%; }
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; margin-bottom: 1.5rem; opacity: 0.85; }
+    .breadcrumb a { color: #fff; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb svg { width: 14px; height: 14px; }
+    .service-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 1rem; }
+    .service-hero p { font-size: 1.15rem; max-width: 600px; opacity: 0.9; line-height: 1.7; }
+
+    .service-intro { padding: 5rem 0; }
+    .service-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .service-intro-text h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: 1rem; color: #0F172A; }
+    .service-intro-text p { color: #475569; line-height: 1.8; margin-bottom: 1rem; }
+    .service-intro-image img { width: 100%; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+
+    .features-section { padding: 5rem 0; background: #F8FAFC; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+    .feature-card { background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,40,200,0.1); }
+    .feature-icon { width: 48px; height: 48px; background: linear-gradient(135deg, #0028C8, #88A804); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: #fff; }
+    .feature-card h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: #0F172A; }
+    .feature-card p { color: #64748B; font-size: 0.95rem; line-height: 1.6; }
+
+    .faq-section { padding: 5rem 0; }
+    .faq-section .section-header { text-align: center; margin-bottom: 3rem; }
+    .faq-section .section-header h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; color: #0F172A; }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+
+    .cta-section { padding: 5rem 0; background: linear-gradient(135deg, #0028C8, #001a8c); color: #fff; text-align: center; }
+    .cta-section h2 { font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 1rem; }
+    .cta-section p { opacity: 0.9; margin-bottom: 2rem; max-width: 550px; margin-left: auto; margin-right: auto; }
+
+    @media (max-width: 768px) {
+      .service-intro-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-text">
+        De Bouana
+        <span>Digital Business Partner</span>
+      </div>
+    </a>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="about.html" class="nav-link">A propos</a>
+      <div class="nav-dropdown">
+        <a href="services.html" class="nav-link nav-dropdown-trigger active">
+          Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="nav-dropdown-menu">
+          <a href="service-outsourced-it.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div class="dropdown-text"><h4>Support IT Externalis&eacute;</h4><p>Gestion compl&egrave;te de votre infrastructure</p></div>
+          </a>
+          <a href="service-digital-transformation.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            <div class="dropdown-text"><h4>Transformation Digitale</h4><p>CRM, automatisation, strat&eacute;gie cloud</p></div>
+          </a>
+          <a href="service-application-development.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <div class="dropdown-text"><h4>D&eacute;veloppement d'Applications</h4><p>Web & mobile sur mesure</p></div>
+          </a>
+          <a href="service-website-creation.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="dropdown-text"><h4>Cr&eacute;ation de Sites Web & SEO</h4><p>Sites performants et bien r&eacute;f&eacute;renc&eacute;s</p></div>
+          </a>
+          <a href="service-it-security.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="dropdown-text"><h4>S&eacute;curit&eacute; IT</h4><p>Cybers&eacute;curit&eacute;, conformit&eacute; RGPD</p></div>
+          </a>
+          <a href="service-digital-marketing.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <div class="dropdown-text"><h4>Digital Marketing</h4><p>R&eacute;seaux sociaux, publicit&eacute;, strat&eacute;gie</p></div>
+          </a>
+          <a href="service-data-analysis.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <div class="dropdown-text"><h4>Data Analysis</h4><p>BI, tableaux de bord, reporting</p></div>
+          </a>
+          <a href="service-graphic-design.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+            <div class="dropdown-text"><h4>Graphic Design</h4><p>UX/UI, identit&eacute; visuelle</p></div>
+          </a>
+        </div>
+      </div>
+      <a href="projects.html" class="nav-link">Projets</a>
+      <a href="catalogue.html" class="nav-link">Catalogue</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="quote.html" class="nav-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Devis Gratuit
+      </a>
+    </div>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="service-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Accueil</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <a href="services.html">Services</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <span>Gestion de Projet IT</span>
+    </div>
+    <h1>Gestion de Projet IT</h1>
+    <p>Un chef de projet IT exp&eacute;riment&eacute; pour piloter vos initiatives digitales. M&eacute;thodologies Agile, suivi rigoureux et communication transparente pour livrer vos projets dans les d&eacute;lais et le budget.</p>
+  </div>
+</section>
+
+<!-- Introduction -->
+<section class="service-intro">
+  <div class="container">
+    <div class="service-intro-grid">
+      <div class="service-intro-text">
+        <h2>Livrez vos projets IT en toute s&eacute;r&eacute;nit&eacute;</h2>
+        <p>Les projets IT &eacute;chouent souvent par manque de pilotage structur&eacute; : d&eacute;passements de budget, retards, p&eacute;rim&egrave;tre qui d&eacute;rive, manque de communication entre les &eacute;quipes. Notre service de gestion de projet IT vous apporte l'expertise et la rigueur n&eacute;cessaires pour mener vos projets &agrave; leur terme avec succ&egrave;s.</p>
+        <p>Nos chefs de projet certifi&eacute;s PMP et Scrum Master interviennent en renfort de vos &eacute;quipes ou prennent en charge le pilotage complet de vos projets. Ils ma&icirc;trisent les m&eacute;thodologies Agile et Waterfall et savent adapter leur approche selon la nature et la complexit&eacute; de chaque projet.</p>
+        <p>De la d&eacute;finition du p&eacute;rim&egrave;tre &agrave; la mise en production, en passant par la gestion des risques et la coordination des parties prenantes, nous assurons un suivi transparent &agrave; chaque &eacute;tape.</p>
+      </div>
+      <div class="service-intro-image">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=500&fit=crop" alt="Gestion de Projet IT De Bouana" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header" style="text-align:center; margin-bottom: 1rem;">
+      <h2 style="font-family:'Syne',sans-serif; font-size:2rem; font-weight:700; color:#0F172A;">Ce qui est inclus</h2>
+      <p style="color:#64748B; max-width:600px; margin:0.5rem auto 0;">Un pilotage de projet complet pour garantir le succ&egrave;s de vos initiatives IT.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Chef de projet externalis&eacute;</h3>
+        <p>Un chef de projet IT d&eacute;di&eacute; qui int&egrave;gre vos &eacute;quipes. Il coordonne, planifie et pilote vos projets comme s'il faisait partie de votre entreprise, sans les co&ucirc;ts d'un recrutement permanent.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>M&eacute;thodologie Agile/Scrum</h3>
+        <p>Sprints de 2 semaines, daily standups, r&eacute;trospectives. Nous appliquons les m&eacute;thodologies Agile pour livrer de la valeur rapidement et s'adapter aux changements.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>Planification &amp; suivi</h3>
+        <p>Roadmaps d&eacute;taill&eacute;es, diagrammes de Gantt, suivi des jalons et des livrables. Chaque t&acirc;che est planifi&eacute;e, assign&eacute;e et suivie en temps r&eacute;el pour &eacute;viter les d&eacute;rives.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Gestion des risques</h3>
+        <p>Identification, &eacute;valuation et mitigation proactive des risques projet. Plans de contingence &eacute;tablis pour chaque risque critique afin d'&eacute;viter les mauvaises surprises.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Coordination &eacute;quipes</h3>
+        <p>Facilitation de la communication entre &eacute;quipes internes, prestataires externes et parties prenantes. Gestion des d&eacute;pendances et r&eacute;solution des blocages.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h3>Reporting stakeholders</h3>
+        <p>Rapports d'avancement r&eacute;guliers pour la direction et les parties prenantes. Tableaux de bord visuels, indicateurs cl&eacute;s et alertes proactives sur les &eacute;carts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Questions fr&eacute;quentes</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Quelle m&eacute;thodologie utilisez-vous pour g&eacute;rer les projets ?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <p>Nous adaptons la m&eacute;thodologie au contexte du projet. Pour les projets de d&eacute;veloppement logiciel, nous privil&eacute;gions Agile/Scrum avec des sprints de 2 semaines. Pour les projets d'infrastructure ou de migration, nous utilisons une approche Waterfall structur&eacute;e. Pour les projets hybrides, nous combinons les deux approches (Agile-Waterfall) pour maximiser la flexibilit&eacute; tout en maintenant un cadre rigoureux.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Quels outils de gestion de projet utilisez-vous ?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <p>Nous utilisons les outils leaders du march&eacute; : Jira et Confluence pour le suivi Agile, Microsoft Project et Planner pour les plannings, Azure DevOps pour les projets de d&eacute;veloppement, et Notion ou Monday.com pour la collaboration. Nous nous adaptons &eacute;galement &agrave; vos outils existants si vous en utilisez d&eacute;j&agrave;.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>&Agrave; quelle fr&eacute;quence recevons-nous un reporting ?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <p>En mode Agile, un reporting est fourni &agrave; chaque fin de sprint (toutes les 2 semaines) avec une d&eacute;mo des livrables. Un rapport de statut hebdomadaire synth&eacute;tique est envoy&eacute; aux parties prenantes cl&eacute;s. Pour la direction, un rapport mensuel consolid&eacute; couvre l'avancement global, le budget consomm&eacute;, les risques et les d&eacute;cisions &agrave; prendre.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Quelle est la dur&eacute;e d'engagement minimum ?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <p>Notre engagement minimum est de 3 mois, ce qui permet de mettre en place les processus, int&eacute;grer le chef de projet dans vos &eacute;quipes et d&eacute;livrer des premiers r&eacute;sultats concrets. Pour des missions ponctuelles (audit, cadrage), nous proposons des interventions &agrave; partir de 2 semaines. Les contrats sont renouvelables mensuellement apr&egrave;s la p&eacute;riode initiale.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Quelles certifications poss&egrave;dent vos chefs de projet ?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <p>Nos chefs de projet d&eacute;tiennent les certifications reconnues internationalement : PMP (Project Management Professional), PSM (Professional Scrum Master), PRINCE2, et ITIL pour la gestion des services IT. Ils cumulent en moyenne plus de 8 ans d'exp&eacute;rience dans le pilotage de projets IT au Luxembourg et en Grande R&eacute;gion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Pr&ecirc;t &agrave; structurer vos projets IT ?</h2>
+    <p>Discutons de vos projets en cours ou &agrave; venir. Nous vous proposons un diagnostic gratuit pour identifier les axes d'am&eacute;lioration.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="quote.html" class="btn btn-accent btn-lg">Demander un devis gratuit</a>
+      <a href="contact.html" class="btn btn-outline btn-lg">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo-text" style="font-size: 1.5rem;">
+          De Bouana
+          <span>Digital Business Partner</span>
+        </div>
+        <p>Votre partenaire IT de confiance au Luxembourg. Solutions premium de support IT, transformation digitale, cybers&eacute;curit&eacute; et d&eacute;veloppement.</p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/de-bouana" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://www.facebook.com/DeBouana" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/debouana" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="service-outsourced-it.html">Support IT Externalis&eacute;</a>
+        <a href="service-digital-transformation.html">Transformation Digitale</a>
+        <a href="service-application-development.html">D&eacute;veloppement d'Applications</a>
+        <a href="service-website-creation.html">Cr&eacute;ation de Sites Web</a>
+        <a href="service-it-security.html">S&eacute;curit&eacute; IT</a>
+        <a href="service-digital-marketing.html">Digital Marketing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Entreprise</h4>
+        <a href="about.html">A propos</a>
+        <a href="projects.html">Projets</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="blog.html">Blog</a>
+        <a href="careers.html">Carri&egrave;res</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+352621469018">+352 621 469 018</a>
+        <a href="mailto:contact@debouana.lu">contact@debouana.lu</a>
+        <a>7 Am Brill, L-8562<br>Schweich, Luxembourg</a>
+        <a href="https://maps.google.com" target="_blank" rel="noopener">Voir sur Google Maps</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 De Bouana SARL. Tous droits r&eacute;serv&eacute;s.</p>
+      <div>
+        <a href="#">Mentions l&eacute;gales</a> &middot; <a href="#">Politique de confidentialit&eacute;</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" aria-label="Retour en haut">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script src="js/main.js"></script>
+<script>document.querySelectorAll('.faq-question').forEach(q => q.addEventListener('click', () => q.parentElement.classList.toggle('open')));</script>
+</body>
+</html>

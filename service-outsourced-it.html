@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support IT Externalis&eacute; Luxembourg | De Bouana</title>
+  <meta name="description" content="Support IT externalis&eacute; pour PME au Luxembourg. Helpdesk multilingue, monitoring 24/7, Microsoft 365, backup & disaster recovery. SLA garantis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔷</text></svg>">
+  <style>
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 12px; margin-bottom: 0.75rem; overflow: hidden; }
+    .faq-question { padding: 1.25rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; }
+    .faq-question:hover { background: #E8EDFF; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 1.25rem; }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 1.25rem 1.25rem; }
+    .faq-item.open .faq-question svg { transform: rotate(180deg); }
+
+    .service-hero { padding: 10rem 0 4rem; background: linear-gradient(135deg, #0028C8 0%, #001a8c 100%); color: #fff; position: relative; overflow: hidden; }
+    .service-hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(136,168,4,0.15) 0%, transparent 70%); border-radius: 50%; }
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; margin-bottom: 1.5rem; opacity: 0.85; }
+    .breadcrumb a { color: #fff; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb svg { width: 14px; height: 14px; }
+    .service-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 1rem; }
+    .service-hero p { font-size: 1.15rem; max-width: 600px; opacity: 0.9; line-height: 1.7; }
+
+    .service-intro { padding: 5rem 0; }
+    .service-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .service-intro-text h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: 1rem; color: #0F172A; }
+    .service-intro-text p { color: #475569; line-height: 1.8; margin-bottom: 1rem; }
+    .service-intro-image img { width: 100%; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+
+    .features-section { padding: 5rem 0; background: #F8FAFC; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+    .feature-card { background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,40,200,0.1); }
+    .feature-icon { width: 48px; height: 48px; background: linear-gradient(135deg, #0028C8, #88A804); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: #fff; }
+    .feature-card h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: #0F172A; }
+    .feature-card p { color: #64748B; font-size: 0.95rem; line-height: 1.6; }
+
+    .faq-section { padding: 5rem 0; }
+    .faq-section .section-header { text-align: center; margin-bottom: 3rem; }
+    .faq-section .section-header h2 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; color: #0F172A; }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+
+    .cta-section { padding: 5rem 0; background: linear-gradient(135deg, #0028C8, #001a8c); color: #fff; text-align: center; }
+    .cta-section h2 { font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 1rem; }
+    .cta-section p { opacity: 0.9; margin-bottom: 2rem; max-width: 550px; margin-left: auto; margin-right: auto; }
+
+    @media (max-width: 768px) {
+      .service-intro-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-text">
+        De Bouana
+        <span>Digital Business Partner</span>
+      </div>
+    </a>
+    <div class="nav-menu">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="about.html" class="nav-link">A propos</a>
+      <div class="nav-dropdown">
+        <a href="services.html" class="nav-link nav-dropdown-trigger active">
+          Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="nav-dropdown-menu">
+          <a href="service-outsourced-it.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div class="dropdown-text"><h4>Support IT Externalis&eacute;</h4><p>Gestion compl&egrave;te de votre infrastructure</p></div>
+          </a>
+          <a href="service-digital-transformation.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            <div class="dropdown-text"><h4>Transformation Digitale</h4><p>CRM, automatisation, strat&eacute;gie cloud</p></div>
+          </a>
+          <a href="service-application-development.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <div class="dropdown-text"><h4>D&eacute;veloppement d'Applications</h4><p>Web & mobile sur mesure</p></div>
+          </a>
+          <a href="service-website-creation.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div class="dropdown-text"><h4>Cr&eacute;ation de Sites Web & SEO</h4><p>Sites performants et bien r&eacute;f&eacute;renc&eacute;s</p></div>
+          </a>
+          <a href="service-it-security.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="dropdown-text"><h4>S&eacute;curit&eacute; IT</h4><p>Cybers&eacute;curit&eacute;, conformit&eacute; RGPD</p></div>
+          </a>
+          <a href="service-digital-marketing.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <div class="dropdown-text"><h4>Digital Marketing</h4><p>R&eacute;seaux sociaux, publicit&eacute;, strat&eacute;gie</p></div>
+          </a>
+          <a href="service-data-analysis.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <div class="dropdown-text"><h4>Data Analysis</h4><p>BI, tableaux de bord, reporting</p></div>
+          </a>
+          <a href="service-graphic-design.html" class="dropdown-item">
+            <div class="dropdown-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+            <div class="dropdown-text"><h4>Graphic Design</h4><p>UX/UI, identit&eacute; visuelle</p></div>
+          </a>
+        </div>
+      </div>
+      <a href="projects.html" class="nav-link">Projets</a>
+      <a href="catalogue.html" class="nav-link">Catalogue</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="quote.html" class="nav-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Devis Gratuit
+      </a>
+    </div>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="service-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Accueil</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <a href="services.html">Services</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <span>Support IT Externalis&eacute;</span>
+    </div>
+    <h1>Support IT Externalis&eacute;</h1>
+    <p>Une &eacute;quipe IT compl&egrave;te &agrave; votre service, sans les co&ucirc;ts d'un d&eacute;partement interne. Nous g&eacute;rons votre infrastructure pour que vous puissiez vous concentrer sur votre m&eacute;tier.</p>
+  </div>
+</section>
+
+<!-- Introduction -->
+<section class="service-intro">
+  <div class="container">
+    <div class="service-intro-grid">
+      <div class="service-intro-text">
+        <h2>Votre d&eacute;partement IT, en mieux</h2>
+        <p>Pour les PME de 10 &agrave; 100 personnes au Luxembourg, recruter et maintenir une &eacute;quipe IT interne co&ucirc;te cher et reste complexe. Notre service de support IT externalis&eacute; vous donne acc&egrave;s &agrave; une &eacute;quipe compl&egrave;te d'experts pour une fraction du co&ucirc;t.</p>
+        <p>Nous prenons en charge l'int&eacute;gralit&eacute; de votre infrastructure : postes de travail, serveurs, r&eacute;seau, cloud, s&eacute;curit&eacute; et support utilisateurs. Nos techniciens multilingues (FR, DE, EN) sont disponibles pour r&eacute;pondre &agrave; vos besoins au quotidien avec des SLA garantis contractuellement.</p>
+        <p>Avec notre approche proactive, nous anticipons les probl&egrave;mes avant qu'ils ne surviennent, r&eacute;duisant les temps d'arr&ecirc;t et maximisant la productivit&eacute; de vos &eacute;quipes.</p>
+      </div>
+      <div class="service-intro-image">
+        <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&h=500&fit=crop" alt="&Eacute;quipe support IT externalis&eacute; De Bouana" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header" style="text-align:center; margin-bottom: 1rem;">
+      <h2 style="font-family:'Syne',sans-serif; font-size:2rem; font-weight:700; color:#0F172A;">Ce qui est inclus</h2>
+      <p style="color:#64748B; max-width:600px; margin:0.5rem auto 0;">Un service complet pour couvrir tous vos besoins informatiques.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>Helpdesk multilingue FR/DE/EN</h3>
+        <p>Support utilisateurs dans les trois langues du Luxembourg. Vos collaborateurs contactent notre &eacute;quipe par t&eacute;l&eacute;phone, email ou portail d&eacute;di&eacute;.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Monitoring 24/7</h3>
+        <p>Surveillance continue de votre infrastructure. D&eacute;tection et r&eacute;solution proactive des anomalies avant qu'elles n'impactent votre activit&eacute;.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3>Maintenance pr&eacute;ventive</h3>
+        <p>Mises &agrave; jour, patches de s&eacute;curit&eacute;, optimisations r&eacute;guli&egrave;res. Nous maintenons votre parc informatique en parfait &eacute;tat de fonctionnement.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>SLA garantis</h3>
+        <p>Engagements contractuels clairs : temps de r&eacute;ponse, temps de r&eacute;solution et disponibilit&eacute;. Transparence totale sur nos performances.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Microsoft 365 administration</h3>
+        <p>Gestion compl&egrave;te de votre tenant Microsoft 365 : Exchange, Teams, SharePoint, OneDrive, licences et s&eacute;curit&eacute;.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3>Backup & disaster recovery</h3>
+        <p>Sauvegardes automatis&eacute;es et plan de reprise d'activit&eacute;. Vos donn&eacute;es sont prot&eacute;g&eacute;es et r&eacute;cup&eacute;rables en cas d'incident.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Questions fr&eacute;quentes</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Combien co&ucirc;te un support IT externalis&eacute; pour une PME ?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <p>Nos forfaits d&eacute;marrent &agrave; partir de 500&#8364;/mois pour une PME de 10 postes. Le co&ucirc;t d&eacute;pend du nombre de postes, de la complexit&eacute; de votre infrastructure et du niveau de SLA souhait&eacute;. En moyenne, nos clients &eacute;conomisent 40 &agrave; 60% par rapport &agrave; un service IT interne &eacute;quivalent. Nous proposons un audit gratuit pour &eacute;tablir un devis pr&eacute;cis.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Quels sont les SLA propos&eacute;s ?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <p>Nous proposons trois niveaux de SLA : Standard (r&eacute;ponse sous 4h, r&eacute;solution sous 8h), Premium (r&eacute;ponse sous 1h, r&eacute;solution sous 4h) et Critique (r&eacute;ponse sous 15 min, r&eacute;solution sous 2h). Chaque SLA est contractualis&eacute; avec des p&eacute;nalit&eacute;s en cas de non-respect.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Quelle est votre r&eacute;activit&eacute; en cas de panne critique ?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <p>En cas de panne critique, notre &eacute;quipe intervient en moins de 15 minutes. Notre monitoring 24/7 nous permet souvent de d&eacute;tecter et r&eacute;soudre les probl&egrave;mes avant m&ecirc;me que vous ne les constatiez. Pour les interventions sur site au Luxembourg, nous garantissons un d&eacute;placement sous 2 heures.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Comment se passe la transition depuis notre prestataire actuel ?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <p>Nous assurons une transition en douceur sur 2 &agrave; 4 semaines. Notre processus comprend : audit de l'existant, documentation compl&egrave;te, migration progressive des acc&egrave;s et une p&eacute;riode de fonctionnement parall&egrave;le pour garantir z&eacute;ro interruption. Nous coordonnons directement avec votre prestataire sortant.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Quelles langues sont support&eacute;es pour le helpdesk ?</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.3s;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="faq-answer">
+          <p>Notre helpdesk est disponible en fran&ccedil;ais, allemand et anglais, les trois langues les plus utilis&eacute;es en milieu professionnel au Luxembourg. Nous pouvons &eacute;galement assurer un support en luxembourgeois et en portugais sur demande.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Pr&ecirc;t &agrave; externaliser votre IT ?</h2>
+    <p>Demandez un audit gratuit de votre infrastructure. Nous vous proposons une solution adapt&eacute;e &agrave; votre taille et vos besoins.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="quote.html" class="btn btn-accent btn-lg">Demander un devis gratuit</a>
+      <a href="contact.html" class="btn btn-outline btn-lg">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo-text" style="font-size: 1.5rem;">
+          De Bouana
+          <span>Digital Business Partner</span>
+        </div>
+        <p>Votre partenaire IT de confiance au Luxembourg. Solutions premium de support IT, transformation digitale, cybers&eacute;curit&eacute; et d&eacute;veloppement.</p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/de-bouana" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://www.facebook.com/DeBouana" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/debouana" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="service-outsourced-it.html">Support IT Externalis&eacute;</a>
+        <a href="service-digital-transformation.html">Transformation Digitale</a>
+        <a href="service-application-development.html">D&eacute;veloppement d'Applications</a>
+        <a href="service-website-creation.html">Cr&eacute;ation de Sites Web</a>
+        <a href="service-it-security.html">S&eacute;curit&eacute; IT</a>
+        <a href="service-digital-marketing.html">Digital Marketing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Entreprise</h4>
+        <a href="about.html">A propos</a>
+        <a href="projects.html">Projets</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="blog.html">Blog</a>
+        <a href="careers.html">Carri&egrave;res</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+352621469018">+352 621 469 018</a>
+        <a href="mailto:contact@debouana.lu">contact@debouana.lu</a>
+        <a>7 Am Brill, L-8562<br>Schweich, Luxembourg</a>
+        <a href="https://maps.google.com" target="_blank" rel="noopener">Voir sur Google Maps</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 De Bouana SARL. Tous droits r&eacute;serv&eacute;s.</p>
+      <div>
+        <a href="#">Mentions l&eacute;gales</a> &middot; <a href="#">Politique de confidentialit&eacute;</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" aria-label="Retour en haut">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script src="js/main.js"></script>
+<script>document.querySelectorAll('.faq-question').forEach(q => q.addEventListener('click', () => q.parentElement.classList.toggle('open')));</script>
+</body>
+</html>

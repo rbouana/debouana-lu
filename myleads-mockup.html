@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Leads - Maquette Interactive</title>
+<style>
+/* ========== RESET & BASE ========== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#0B3C5D;
+  --primary-light:#134B73;
+  --primary-dark:#072A42;
+  --secondary:#FFFFFF;
+  --accent:#D4AF37;
+  --accent-light:#E8CC6E;
+  --hot:#E74C3C;
+  --warm:#F39C12;
+  --cold:#95A5A6;
+  --bg:#F0F2F5;
+  --card:#FFFFFF;
+  --text-dark:#1A1A2E;
+  --text-mid:#5A5A7A;
+  --text-light:#9A9ABF;
+  --success:#27AE60;
+  --shadow:0 4px 20px rgba(11,60,93,0.1);
+  --shadow-lg:0 8px 40px rgba(11,60,93,0.15);
+  --radius:16px;
+  --radius-sm:12px;
+  --radius-xs:8px;
+  --transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:#1A1A2E;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  overflow:hidden;
+}
+/* ========== PHONE FRAME ========== */
+.phone-frame{
+  width:390px;height:844px;
+  background:var(--bg);
+  border-radius:50px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 0 0 8px #222,0 0 0 10px #444,0 20px 60px rgba(0,0,0,0.5);
+}
+.phone-frame::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:160px;height:34px;background:#222;border-radius:0 0 20px 20px;z-index:1000;
+}
+.phone-frame::after{
+  content:'';position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:80px;height:6px;background:#333;border-radius:3px;z-index:1001;
+}
+/* ========== STATUS BAR ========== */
+.status-bar{
+  position:absolute;top:0;left:0;right:0;height:54px;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding:0 30px 8px;z-index:999;color:var(--secondary);
+  font-size:13px;font-weight:600;
+}
+.status-bar.dark{color:var(--text-dark)}
+.status-bar .time{font-weight:700}
+.status-bar .icons{display:flex;gap:6px;align-items:center;font-size:12px}
+/* ========== SCREENS ========== */
+.screen{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  opacity:0;visibility:hidden;
+  transition:opacity 0.4s ease,transform 0.4s ease,visibility 0.4s;
+  transform:translateX(30px);
+  overflow-y:auto;overflow-x:hidden;
+  -ms-overflow-style:none;scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{opacity:1;visibility:visible;transform:translateX(0)}
+.screen.slide-left{transform:translateX(-30px)}
+/* ========== SPLASH SCREEN ========== */
+#splash{
+  background:linear-gradient(145deg,var(--primary),var(--primary-dark));
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  z-index:100;
+}
+.splash-logo{
+  width:120px;height:120px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  border-radius:32px;
+  display:flex;justify-content:center;align-items:center;
+  box-shadow:0 10px 40px rgba(212,175,55,0.3);
+  animation:splashPulse 2s ease-in-out infinite;
+}
+.splash-logo svg{width:64px;height:64px;fill:var(--primary)}
+.splash-title{
+  color:var(--secondary);font-size:36px;font-weight:800;
+  margin-top:24px;letter-spacing:-1px;
+}
+.splash-tagline{
+  color:rgba(255,255,255,0.6);font-size:15px;font-weight:500;
+  margin-top:8px;letter-spacing:2px;
+}
+.splash-loader{
+  width:40px;height:4px;background:rgba(255,255,255,0.15);
+  border-radius:2px;margin-top:48px;overflow:hidden;
+}
+.splash-loader::after{
+  content:'';display:block;width:50%;height:100%;
+  background:var(--accent);border-radius:2px;
+  animation:splashLoad 1.5s ease-in-out infinite;
+}
+@keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes splashLoad{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+/* ========== LOGIN SCREEN ========== */
+#login{background:var(--secondary)}
+.login-header{
+  height:280px;
+  background:linear-gradient(145deg,var(--primary),var(--primary-dark));
+  border-radius:0 0 40px 40px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 32px 40px;
+}
+.login-header h1{color:var(--secondary);font-size:28px;font-weight:800}
+.login-header p{color:rgba(255,255,255,0.6);font-size:14px;margin-top:6px}
+.login-form{padding:32px 28px}
+.input-group{margin-bottom:20px;position:relative}
+.input-group label{
+  display:block;font-size:12px;font-weight:700;
+  color:var(--text-mid);text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:8px;
+}
+.input-group input{
+  width:100%;padding:16px 18px;border:2px solid #E8EAF0;
+  border-radius:var(--radius-sm);font-size:15px;
+  background:var(--bg);color:var(--text-dark);
+  transition:var(--transition);outline:none;
+}
+.input-group input:focus{border-color:var(--accent);background:var(--secondary)}
+.btn{
+  width:100%;padding:18px;border:none;border-radius:var(--radius-sm);
+  font-size:16px;font-weight:700;cursor:pointer;
+  transition:var(--transition);position:relative;overflow:hidden;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  color:var(--primary);box-shadow:0 4px 20px rgba(212,175,55,0.3);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(212,175,55,0.4)}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{background:transparent;color:var(--primary);border:2px solid #E8EAF0}
+.btn-secondary:hover{border-color:var(--primary);background:rgba(11,60,93,0.03)}
+.social-login{display:flex;gap:12px;margin:20px 0}
+.social-btn{
+  flex:1;padding:14px;border:2px solid #E8EAF0;border-radius:var(--radius-sm);
+  background:var(--secondary);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:13px;font-weight:600;color:var(--text-dark);
+  transition:var(--transition);
+}
+.social-btn:hover{border-color:var(--accent);background:rgba(212,175,55,0.03)}
+.social-btn svg{width:20px;height:20px}
+.login-divider{
+  text-align:center;color:var(--text-light);font-size:12px;
+  margin:20px 0;position:relative;
+}
+.login-divider::before,.login-divider::after{
+  content:'';position:absolute;top:50%;width:40%;height:1px;background:#E8EAF0;
+}
+.login-divider::before{left:0}
+.login-divider::after{right:0}
+.login-footer{text-align:center;margin-top:20px}
+.login-footer a{color:var(--accent);font-weight:700;text-decoration:none;font-size:14px}
+.forgot-password{text-align:right;margin-top:-12px;margin-bottom:20px}
+.forgot-password a{color:var(--accent);font-size:13px;text-decoration:none;font-weight:600}
+/* ========== BOTTOM NAV ========== */
+.bottom-nav{
+  position:absolute;bottom:0;left:0;right:0;height:88px;
+  background:var(--secondary);
+  border-top:1px solid rgba(0,0,0,0.05);
+  display:flex;align-items:flex-start;justify-content:space-around;
+  padding-top:10px;z-index:900;
+  box-shadow:0 -4px 20px rgba(0,0,0,0.04);
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;transition:var(--transition);padding:4px 12px;
+  border:none;background:none;
+}
+.nav-item svg{width:24px;height:24px;fill:var(--text-light);transition:var(--transition)}
+.nav-item span{font-size:10px;font-weight:600;color:var(--text-light);transition:var(--transition)}
+.nav-item.active svg{fill:var(--accent)}
+.nav-item.active span{color:var(--accent)}
+.nav-item:hover svg{fill:var(--primary)}
+.nav-item:hover span{color:var(--primary)}
+.nav-scan{
+  margin-top:-30px;width:64px;height:64px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(212,175,55,0.4);
+  transition:var(--transition);border:4px solid var(--secondary);
+  cursor:pointer;
+}
+.nav-scan svg{width:28px;height:28px;fill:var(--primary)}
+.nav-scan:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(212,175,55,0.5)}
+.nav-scan span{display:none}
+/* ========== HOME SCREEN ========== */
+#home{background:var(--bg);padding-bottom:100px}
+.home-header{
+  background:linear-gradient(145deg,var(--primary),var(--primary-light));
+  padding:60px 24px 28px;border-radius:0 0 32px 32px;
+  position:relative;
+}
+.home-greeting{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;
+}
+.home-greeting h2{color:var(--secondary);font-size:22px;font-weight:700}
+.home-greeting .notif-btn{
+  width:44px;height:44px;background:rgba(255,255,255,0.12);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;border:none;transition:var(--transition);
+}
+.home-greeting .notif-btn:hover{background:rgba(255,255,255,0.2)}
+.home-greeting .notif-btn svg{width:22px;height:22px;fill:var(--secondary)}
+.notif-badge{
+  position:absolute;top:-2px;right:-2px;width:18px;height:18px;
+  background:var(--hot);border-radius:50%;
+  font-size:10px;font-weight:800;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--primary);
+}
+.search-bar{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.12);border-radius:var(--radius-sm);
+  padding:14px 16px;cursor:pointer;transition:var(--transition);
+}
+.search-bar:hover{background:rgba(255,255,255,0.18)}
+.search-bar svg{width:20px;height:20px;fill:rgba(255,255,255,0.5)}
+.search-bar span{color:rgba(255,255,255,0.5);font-size:14px}
+.home-content{padding:20px 24px}
+/* CTA Buttons */
+.cta-grid{display:flex;gap:12px;margin-bottom:24px}
+.cta-card{
+  flex:1;padding:20px 16px;border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  cursor:pointer;transition:var(--transition);text-align:center;
+  border:none;
+}
+.cta-card:hover{transform:translateY(-4px)}
+.cta-scan{
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  box-shadow:0 6px 24px rgba(212,175,55,0.3);
+}
+.cta-scan .cta-icon{
+  width:52px;height:52px;background:rgba(11,60,93,0.15);
+  border-radius:16px;display:flex;align-items:center;justify-content:center;
+}
+.cta-scan .cta-icon svg{width:28px;height:28px;fill:var(--primary)}
+.cta-scan .cta-label{font-size:13px;font-weight:700;color:var(--primary)}
+.cta-manual{
+  background:var(--card);box-shadow:var(--shadow);
+}
+.cta-manual .cta-icon{
+  width:52px;height:52px;background:rgba(11,60,93,0.08);
+  border-radius:16px;display:flex;align-items:center;justify-content:center;
+}
+.cta-manual .cta-icon svg{width:28px;height:28px;fill:var(--primary)}
+.cta-manual .cta-label{font-size:13px;font-weight:700;color:var(--text-dark)}
+/* Section Headers */
+.section-header{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;
+}
+.section-header h3{font-size:17px;font-weight:800;color:var(--text-dark)}
+.section-header a{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;cursor:pointer}
+/* Stats Row */
+.stats-row{display:flex;gap:10px;margin-bottom:24px}
+.stat-card{
+  flex:1;background:var(--card);border-radius:var(--radius-sm);
+  padding:16px;text-align:center;box-shadow:var(--shadow);
+}
+.stat-number{font-size:28px;font-weight:800;color:var(--primary)}
+.stat-label{font-size:11px;font-weight:600;color:var(--text-light);margin-top:4px;text-transform:uppercase;letter-spacing:0.5px}
+.stat-card.hot .stat-number{color:var(--hot)}
+.stat-card.warm .stat-number{color:var(--warm)}
+/* Lead Cards */
+.lead-card{
+  background:var(--card);border-radius:var(--radius);
+  padding:16px;margin-bottom:12px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;transition:var(--transition);
+}
+.lead-card:hover{transform:translateX(4px);box-shadow:var(--shadow-lg)}
+.lead-avatar{
+  width:50px;height:50px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;color:var(--secondary);flex-shrink:0;
+}
+.lead-info{flex:1;min-width:0}
+.lead-name{font-size:15px;font-weight:700;color:var(--text-dark)}
+.lead-company{font-size:12px;color:var(--text-mid);margin-top:2px}
+.lead-badge{
+  padding:4px 10px;border-radius:20px;font-size:10px;font-weight:800;
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.badge-hot{background:rgba(231,76,60,0.1);color:var(--hot)}
+.badge-warm{background:rgba(243,156,18,0.1);color:var(--warm)}
+.badge-cold{background:rgba(149,165,166,0.1);color:var(--cold)}
+/* Reminder Preview */
+.reminder-preview{
+  background:linear-gradient(135deg,var(--primary),var(--primary-light));
+  border-radius:var(--radius);padding:20px;margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.reminder-preview::after{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:100px;height:100px;background:rgba(255,255,255,0.05);
+  border-radius:50%;
+}
+.reminder-preview h4{color:var(--accent);font-size:14px;font-weight:700;margin-bottom:10px}
+.reminder-stats{display:flex;gap:20px}
+.reminder-stat{text-align:center}
+.reminder-stat .num{font-size:24px;font-weight:800;color:var(--secondary)}
+.reminder-stat .label{font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px}
+/* ========== SCAN SCREEN ========== */
+#scan{background:#000}
+.scan-camera{
+  width:100%;height:100%;
+  background:linear-gradient(145deg,#0a0a0a,#1a1a2a);
+  display:flex;flex-direction:column;
+  position:relative;
+}
+.scan-top-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:60px 24px 16px;z-index:10;
+}
+.scan-back,.scan-flash{
+  width:44px;height:44px;background:rgba(255,255,255,0.12);
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;transition:var(--transition);
+}
+.scan-back:hover,.scan-flash:hover{background:rgba(255,255,255,0.2)}
+.scan-back svg,.scan-flash svg{width:22px;height:22px;fill:#fff}
+.scan-viewport{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.scan-frame{
+  width:320px;height:200px;position:relative;
+}
+.scan-frame .corner{
+  position:absolute;width:30px;height:30px;
+  border-color:var(--accent);border-style:solid;border-width:0;
+}
+.scan-frame .corner.tl{top:0;left:0;border-top-width:3px;border-left-width:3px;border-radius:4px 0 0 0}
+.scan-frame .corner.tr{top:0;right:0;border-top-width:3px;border-right-width:3px;border-radius:0 4px 0 0}
+.scan-frame .corner.bl{bottom:0;left:0;border-bottom-width:3px;border-left-width:3px;border-radius:0 0 0 4px}
+.scan-frame .corner.br{bottom:0;right:0;border-bottom-width:3px;border-right-width:3px;border-radius:0 0 4px 0}
+.scan-line{
+  position:absolute;top:0;left:10%;width:80%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  animation:scanMove 2.5s ease-in-out infinite;
+  box-shadow:0 0 20px rgba(212,175,55,0.5);
+}
+@keyframes scanMove{0%,100%{top:5%}50%{top:95%}}
+.scan-hint{
+  text-align:center;color:rgba(255,255,255,0.5);font-size:14px;
+  margin-top:20px;
+}
+.scan-modes{
+  display:flex;gap:12px;justify-content:center;
+  padding:24px;z-index:10;
+}
+.scan-mode-btn{
+  padding:12px 28px;border-radius:40px;
+  font-size:14px;font-weight:700;cursor:pointer;
+  transition:var(--transition);border:2px solid rgba(255,255,255,0.15);
+  background:transparent;color:rgba(255,255,255,0.6);
+}
+.scan-mode-btn.active{
+  background:var(--accent);color:var(--primary);
+  border-color:var(--accent);box-shadow:0 4px 16px rgba(212,175,55,0.3);
+}
+.scan-mode-btn:hover:not(.active){border-color:rgba(255,255,255,0.3);color:#fff}
+.scan-capture-btn{
+  display:flex;justify-content:center;padding-bottom:40px;
+}
+.capture-ring{
+  width:76px;height:76px;border:4px solid rgba(255,255,255,0.3);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:var(--transition);
+}
+.capture-ring:hover{border-color:var(--accent)}
+.capture-inner{
+  width:60px;height:60px;background:var(--accent);
+  border-radius:50%;transition:var(--transition);
+}
+.capture-ring:active .capture-inner{transform:scale(0.9)}
+/* ========== REVIEW SCREEN ========== */
+#review{background:var(--bg);padding-bottom:40px}
+.review-header{
+  background:linear-gradient(145deg,var(--primary),var(--primary-light));
+  padding:60px 24px 28px;border-radius:0 0 32px 32px;
+}
+.review-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.review-back{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--secondary);font-size:14px;font-weight:600}
+.review-back svg{width:20px;height:20px;fill:var(--secondary)}
+.review-header h2{color:var(--secondary);font-size:22px;font-weight:800}
+.review-header p{color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px}
+.review-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(39,174,96,0.15);color:var(--success);
+  padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;
+  margin-top:12px;
+}
+.review-badge svg{width:14px;height:14px;fill:var(--success)}
+.review-form{padding:20px 24px}
+.review-field{margin-bottom:16px}
+.review-field label{
+  display:block;font-size:11px;font-weight:700;
+  color:var(--text-light);text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:6px;
+}
+.review-field input,.review-field textarea{
+  width:100%;padding:14px 16px;border:2px solid #E8EAF0;
+  border-radius:var(--radius-xs);font-size:14px;
+  background:var(--card);color:var(--text-dark);
+  transition:var(--transition);outline:none;font-family:inherit;
+}
+.review-field input:focus,.review-field textarea:focus{border-color:var(--accent)}
+.review-field textarea{resize:none;height:80px}
+.review-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.review-tag{
+  padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;
+  background:rgba(11,60,93,0.06);color:var(--primary);
+  cursor:pointer;transition:var(--transition);border:none;
+}
+.review-tag.selected{background:var(--accent);color:var(--primary)}
+.review-tag:hover{background:rgba(11,60,93,0.12)}
+.review-actions{
+  display:flex;gap:10px;padding:20px 24px;
+  position:sticky;bottom:0;background:var(--bg);
+}
+.review-actions .btn{flex:1;padding:16px;font-size:14px}
+.quick-actions{display:flex;gap:10px;margin-top:12px}
+.quick-action{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:14px 8px;background:var(--card);border-radius:var(--radius-sm);
+  cursor:pointer;transition:var(--transition);box-shadow:var(--shadow);
+  border:none;
+}
+.quick-action:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.quick-action .qa-icon{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+}
+.quick-action .qa-icon svg{width:20px;height:20px}
+.quick-action span{font-size:11px;font-weight:600;color:var(--text-mid)}
+.qa-call .qa-icon{background:rgba(39,174,96,0.1)}
+.qa-call .qa-icon svg{fill:var(--success)}
+.qa-whatsapp .qa-icon{background:rgba(37,211,102,0.1)}
+.qa-whatsapp .qa-icon svg{fill:#25D366}
+.qa-email .qa-icon{background:rgba(11,60,93,0.08)}
+.qa-email .qa-icon svg{fill:var(--primary)}
+.qa-sms .qa-icon{background:rgba(243,156,18,0.1)}
+.qa-sms .qa-icon svg{fill:var(--warm)}
+/* ========== CONTACTS LIST ========== */
+#contacts{background:var(--bg);padding-bottom:100px}
+.contacts-header{
+  background:linear-gradient(145deg,var(--primary),var(--primary-light));
+  padding:60px 24px 24px;border-radius:0 0 32px 32px;
+}
+.contacts-header h2{color:var(--secondary);font-size:24px;font-weight:800;margin-bottom:16px}
+.contacts-search{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.12);border-radius:var(--radius-sm);
+  padding:12px 16px;
+}
+.contacts-search input{
+  flex:1;background:none;border:none;outline:none;
+  color:var(--secondary);font-size:14px;
+}
+.contacts-search input::placeholder{color:rgba(255,255,255,0.4)}
+.contacts-search svg{width:20px;height:20px;fill:rgba(255,255,255,0.4)}
+.filter-chips{
+  display:flex;gap:8px;padding:16px 24px;overflow-x:auto;
+  -ms-overflow-style:none;scrollbar-width:none;
+}
+.filter-chips::-webkit-scrollbar{display:none}
+.filter-chip{
+  padding:8px 18px;border-radius:20px;font-size:12px;font-weight:600;
+  white-space:nowrap;cursor:pointer;transition:var(--transition);
+  border:2px solid #E0E2EA;background:var(--card);color:var(--text-mid);
+}
+.filter-chip.active{background:var(--primary);color:var(--secondary);border-color:var(--primary)}
+.filter-chip:hover:not(.active){border-color:var(--accent)}
+.contacts-list{padding:0 24px}
+.contact-item{
+  background:var(--card);border-radius:var(--radius);
+  padding:16px;margin-bottom:10px;
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;transition:var(--transition);box-shadow:var(--shadow);
+}
+.contact-item:hover{transform:translateX(4px);box-shadow:var(--shadow-lg)}
+.contact-avatar{
+  width:48px;height:48px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;color:var(--secondary);flex-shrink:0;
+}
+.contact-info{flex:1;min-width:0}
+.contact-name{font-size:15px;font-weight:700;color:var(--text-dark)}
+.contact-role{font-size:12px;color:var(--text-mid);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contact-tags{display:flex;gap:4px;margin-top:6px}
+.contact-tag{
+  padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.3px;
+}
+.contact-actions-mini{display:flex;gap:6px;flex-shrink:0}
+.contact-actions-mini button{
+  width:36px;height:36px;border-radius:10px;border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:var(--transition);
+}
+.contact-actions-mini button:hover{transform:scale(1.1)}
+.contact-actions-mini .call-btn{background:rgba(39,174,96,0.1)}
+.contact-actions-mini .call-btn svg{width:16px;height:16px;fill:var(--success)}
+.contact-actions-mini .msg-btn{background:rgba(37,211,102,0.1)}
+.contact-actions-mini .msg-btn svg{width:16px;height:16px;fill:#25D366}
+/* ========== CONTACT DETAIL ========== */
+#contact-detail{background:var(--bg);padding-bottom:40px}
+.detail-hero{
+  background:linear-gradient(145deg,var(--primary),var(--primary-light));
+  padding:60px 24px 32px;border-radius:0 0 32px 32px;
+  text-align:center;position:relative;
+}
+.detail-back{
+  position:absolute;top:60px;left:24px;
+  background:rgba(255,255,255,0.12);border:none;
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:var(--transition);
+}
+.detail-back:hover{background:rgba(255,255,255,0.2)}
+.detail-back svg{width:20px;height:20px;fill:#fff}
+.detail-avatar-lg{
+  width:80px;height:80px;border-radius:24px;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;font-weight:800;color:var(--secondary);
+  border:3px solid rgba(255,255,255,0.2);
+}
+.detail-name{color:var(--secondary);font-size:24px;font-weight:800}
+.detail-role{color:rgba(255,255,255,0.6);font-size:14px;margin-top:4px}
+.detail-status{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 16px;border-radius:20px;font-size:12px;font-weight:800;
+  margin-top:12px;text-transform:uppercase;letter-spacing:0.5px;
+}
+.detail-status.hot{background:rgba(231,76,60,0.2);color:#FF6B6B}
+.detail-status.warm{background:rgba(243,156,18,0.2);color:#FFC048}
+.detail-status.cold{background:rgba(149,165,166,0.2);color:#B0BEC5}
+.detail-actions-bar{
+  display:flex;gap:12px;justify-content:center;
+  padding:20px 24px;margin-top:-20px;
+}
+.detail-action-btn{
+  width:60px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  cursor:pointer;border:none;background:none;
+}
+.detail-action-btn .icon-circle{
+  width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card);box-shadow:var(--shadow);
+  transition:var(--transition);
+}
+.detail-action-btn:hover .icon-circle{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.detail-action-btn .icon-circle svg{width:22px;height:22px}
+.detail-action-btn span{font-size:11px;font-weight:600;color:var(--text-mid)}
+.detail-sections{padding:0 24px}
+.detail-section{
+  background:var(--card);border-radius:var(--radius);
+  padding:20px;margin-bottom:14px;box-shadow:var(--shadow);
+}
+.detail-section h4{
+  font-size:13px;font-weight:700;color:var(--text-light);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;
+}
+.info-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.04);
+}
+.info-row:last-child{border-bottom:none}
+.info-label{font-size:13px;color:var(--text-mid)}
+.info-value{font-size:14px;font-weight:600;color:var(--text-dark)}
+.timeline-item{
+  display:flex;gap:14px;padding:12px 0;
+  border-bottom:1px solid rgba(0,0,0,0.04);position:relative;
+}
+.timeline-item:last-child{border-bottom:none}
+.timeline-dot{
+  width:10px;height:10px;border-radius:50%;
+  margin-top:5px;flex-shrink:0;
+}
+.timeline-content{flex:1}
+.timeline-text{font-size:13px;color:var(--text-dark)}
+.timeline-date{font-size:11px;color:var(--text-light);margin-top:2px}
+/* ========== REMINDERS SCREEN ========== */
+#reminders{background:var(--bg);padding-bottom:100px}
+.reminders-header{
+  background:linear-gradient(145deg,var(--primary),var(--primary-light));
+  padding:60px 24px 24px;border-radius:0 0 32px 32px;
+}
+.reminders-header h2{color:var(--secondary);font-size:24px;font-weight:800;margin-bottom:4px}
+.reminders-header p{color:rgba(255,255,255,0.5);font-size:13px}
+.reminder-tabs{
+  display:flex;gap:8px;padding:16px 24px;
+}
+.reminder-tab{
+  flex:1;padding:12px;border-radius:var(--radius-sm);
+  text-align:center;cursor:pointer;transition:var(--transition);
+  border:2px solid #E0E2EA;background:var(--card);
+}
+.reminder-tab.active{background:var(--primary);border-color:var(--primary)}
+.reminder-tab .tab-num{font-size:22px;font-weight:800;color:var(--text-dark)}
+.reminder-tab.active .tab-num{color:var(--secondary)}
+.reminder-tab .tab-label{font-size:11px;font-weight:600;color:var(--text-mid);margin-top:2px}
+.reminder-tab.active .tab-label{color:rgba(255,255,255,0.6)}
+.reminder-tab.overdue .tab-num{color:var(--hot)}
+.reminders-list{padding:0 24px}
+.reminder-item{
+  background:var(--card);border-radius:var(--radius);
+  padding:16px;margin-bottom:10px;
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;transition:var(--transition);box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.reminder-item:hover{transform:translateX(4px)}
+.reminder-item::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+}
+.reminder-item.urgent::before{background:var(--hot)}
+.reminder-item.soon::before{background:var(--warm)}
+.reminder-item.later::before{background:var(--success)}
+.reminder-avatar{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:var(--secondary);flex-shrink:0;
+}
+.reminder-info{flex:1;min-width:0}
+.reminder-name{font-size:14px;font-weight:700;color:var(--text-dark)}
+.reminder-desc{font-size:12px;color:var(--text-mid);margin-top:2px}
+.reminder-time{
+  font-size:11px;font-weight:700;padding:4px 10px;
+  border-radius:8px;white-space:nowrap;
+}
+.reminder-time.urgent{background:rgba(231,76,60,0.1);color:var(--hot)}
+.reminder-time.soon{background:rgba(243,156,18,0.1);color:var(--warm)}
+.reminder-time.later{background:rgba(39,174,96,0.1);color:var(--success)}
+/* ========== PROFILE SCREEN ========== */
+#profile{background:var(--bg);padding-bottom:100px}
+.profile-header{
+  background:linear-gradient(145deg,var(--primary),var(--primary-light));
+  padding:60px 24px 32px;border-radius:0 0 32px 32px;text-align:center;
+}
+.profile-avatar{
+  width:90px;height:90px;border-radius:28px;margin:0 auto 14px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-light));
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;font-weight:800;color:var(--primary);
+  border:4px solid rgba(255,255,255,0.2);
+}
+.profile-name{color:var(--secondary);font-size:22px;font-weight:800}
+.profile-email{color:rgba(255,255,255,0.5);font-size:13px;margin-top:4px}
+.profile-stats{display:flex;gap:0;margin-top:20px}
+.profile-stat{
+  flex:1;text-align:center;
+  border-right:1px solid rgba(255,255,255,0.1);
+}
+.profile-stat:last-child{border-right:none}
+.profile-stat .num{font-size:22px;font-weight:800;color:var(--accent)}
+.profile-stat .label{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;text-transform:uppercase;letter-spacing:0.5px}
+.profile-menu{padding:20px 24px}
+.menu-item{
+  display:flex;align-items:center;gap:14px;
+  padding:16px;background:var(--card);border-radius:var(--radius-sm);
+  margin-bottom:8px;cursor:pointer;transition:var(--transition);
+  box-shadow:var(--shadow);border:none;width:100%;text-align:left;
+}
+.menu-item:hover{transform:translateX(4px)}
+.menu-icon{
+  width:44px;height:44px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+}
+.menu-icon svg{width:20px;height:20px}
+.menu-text{flex:1}
+.menu-text h4{font-size:14px;font-weight:700;color:var(--text-dark)}
+.menu-text p{font-size:12px;color:var(--text-mid);margin-top:2px}
+.menu-arrow{fill:var(--text-light)}
+.menu-item.logout{margin-top:8px}
+.menu-item.logout h4{color:var(--hot)}
+/* ========== TOAST ========== */
+.toast{
+  position:absolute;top:60px;left:24px;right:24px;
+  background:var(--primary);color:var(--secondary);
+  padding:16px 20px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;gap:10px;
+  box-shadow:var(--shadow-lg);z-index:2000;
+  transform:translateY(-120%);opacity:0;transition:var(--transition);
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast svg{width:20px;height:20px;fill:var(--accent);flex-shrink:0}
+.toast span{font-size:14px;font-weight:600}
+/* ========== MODAL OVERLAY ========== */
+.modal-overlay{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.5);z-index:1500;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;visibility:hidden;transition:var(--transition);
+}
+.modal-overlay.show{opacity:1;visibility:visible}
+.modal-sheet{
+  width:100%;background:var(--secondary);
+  border-radius:24px 24px 0 0;padding:20px 24px 40px;
+  transform:translateY(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.modal-overlay.show .modal-sheet{transform:translateY(0)}
+.modal-handle{
+  width:40px;height:4px;background:#E0E2EA;
+  border-radius:2px;margin:0 auto 20px;
+}
+.modal-title{font-size:18px;font-weight:800;color:var(--text-dark);margin-bottom:16px}
+/* ========== RIPPLE EFFECT ========== */
+.ripple{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,0.3);
+  transform:scale(0);animation:rippleAnim 0.6s ease-out;
+  pointer-events:none;
+}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+/* ========== RESPONSIVE ========== */
+@media(max-width:420px){
+  .phone-frame{width:100vw;height:100vh;border-radius:0;box-shadow:none}
+  .phone-frame::before,.phone-frame::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="phone-frame" id="app">
+
+  <!-- Status Bar -->
+  <div class="status-bar" id="statusBar">
+    <span class="time">09:41</span>
+    <div class="icons">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+    <span id="toastMsg">Contact sauvegard&eacute; !</span>
+  </div>
+
+  <!-- ===================== SPLASH ===================== -->
+  <div class="screen active" id="splash">
+    <div class="splash-logo">
+      <svg viewBox="0 0 64 64"><path d="M32 4C16.536 4 4 16.536 4 32s12.536 28 28 28 28-12.536 28-28S47.464 4 32 4zm-4 40l-2-2 8-8-8-8 2-2 10 10-10 10zm8-24h-8v-4h8v4z"/></svg>
+    </div>
+    <div class="splash-title">My Leads</div>
+    <div class="splash-tagline">Scan. Connect. Convert.</div>
+    <div class="splash-loader"></div>
+  </div>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div class="screen" id="login">
+    <div class="login-header">
+      <h1>Bienvenue</h1>
+      <p>Connectez-vous pour g&eacute;rer vos leads</p>
+    </div>
+    <div class="login-form">
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="votre@email.com" value="regis@debouana.com">
+      </div>
+      <div class="input-group">
+        <label>Mot de passe</label>
+        <input type="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" value="password123">
+      </div>
+      <div class="forgot-password"><a href="#">Mot de passe oubli&eacute; ?</a></div>
+      <button class="btn btn-primary" onclick="navigateTo('home')">Se connecter</button>
+      <div class="login-divider">ou continuer avec</div>
+      <div class="social-login">
+        <button class="social-btn" onclick="navigateTo('home')">
+          <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google
+        </button>
+        <button class="social-btn" onclick="navigateTo('home')">
+          <svg viewBox="0 0 24 24" fill="#000"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.32 2.32-2.13 4.53-3.74 4.25z"/></svg>
+          Apple
+        </button>
+      </div>
+      <div class="login-footer">
+        Pas de compte ? <a href="#">Cr&eacute;er un compte</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== HOME ===================== -->
+  <div class="screen" id="home">
+    <div class="home-header">
+      <div class="home-greeting">
+        <h2>Bonjour R&eacute;gis &#x1F44B;</h2>
+        <button class="notif-btn">
+          <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span class="notif-badge">3</span>
+        </button>
+      </div>
+      <div class="search-bar" onclick="navigateTo('contacts')">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <span>Rechercher un contact...</span>
+      </div>
+    </div>
+    <div class="home-content">
+      <!-- CTA -->
+      <div class="cta-grid">
+        <button class="cta-card cta-scan" onclick="navigateTo('scan')">
+          <div class="cta-icon">
+            <svg viewBox="0 0 24 24"><path d="M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6 8h1.5v1.5H13V13zm1.5 1.5H16V16h-1.5v-1.5zM16 13h1.5v1.5H16V13zm-3 3h1.5v1.5H13V16zm1.5 1.5H16V19h-1.5v-1.5zM16 16h1.5v1.5H16V16zm1.5-1.5H19V16h-1.5v-1.5zm0 3H19V19h-1.5v-1.5z"/></svg>
+          </div>
+          <span class="cta-label">Scanner un contact</span>
+        </button>
+        <button class="cta-card cta-manual" onclick="navigateTo('review')">
+          <div class="cta-icon">
+            <svg viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          </div>
+          <span class="cta-label">Ajouter manuellement</span>
+        </button>
+      </div>
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-number">47</div><div class="stat-label">Contacts</div></div>
+        <div class="stat-card hot"><div class="stat-number">12</div><div class="stat-label">Leads chauds</div></div>
+        <div class="stat-card warm"><div class="stat-number">8</div><div class="stat-label">Relances</div></div>
+      </div>
+      <!-- Hot Leads -->
+      <div class="section-header">
+        <h3>Leads chauds</h3>
+        <a onclick="navigateTo('contacts')">Voir tout</a>
+      </div>
+      <div class="lead-card" onclick="navigateTo('contact-detail')">
+        <div class="lead-avatar" style="background:linear-gradient(135deg,#E74C3C,#FF6B6B)">KA</div>
+        <div class="lead-info">
+          <div class="lead-name">Karen Ambassa</div>
+          <div class="lead-company">CEO - GreenTech Cameroon</div>
+        </div>
+        <span class="lead-badge badge-hot">HOT</span>
+      </div>
+      <div class="lead-card" onclick="navigateTo('contact-detail')">
+        <div class="lead-avatar" style="background:linear-gradient(135deg,#F39C12,#FFC048)">MI</div>
+        <div class="lead-info">
+          <div class="lead-name">Mike Investor</div>
+          <div class="lead-company">Partner - TechFund Africa</div>
+        </div>
+        <span class="lead-badge badge-warm">WARM</span>
+      </div>
+      <div class="lead-card" onclick="navigateTo('contact-detail')">
+        <div class="lead-avatar" style="background:linear-gradient(135deg,var(--accent),var(--accent-light))">TM</div>
+        <div class="lead-info">
+          <div class="lead-name">Thomas Matouke</div>
+          <div class="lead-company">CTO - Digitech Solutions</div>
+        </div>
+        <span class="lead-badge badge-hot">HOT</span>
+      </div>
+      <!-- Reminders -->
+      <div style="margin-top:10px">
+        <div class="section-header">
+          <h3>Rappels</h3>
+          <a onclick="navigateTo('reminders')">Voir tout</a>
+        </div>
+        <div class="reminder-preview">
+          <h4>Aujourd'hui</h4>
+          <div class="reminder-stats">
+            <div class="reminder-stat"><div class="num">3</div><div class="label">A faire</div></div>
+            <div class="reminder-stat"><div class="num" style="color:var(--hot)">2</div><div class="label">En retard</div></div>
+            <div class="reminder-stat"><div class="num" style="color:var(--success)">5</div><div class="label">Termin&eacute;s</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCAN ===================== -->
+  <div class="screen" id="scan">
+    <div class="scan-camera">
+      <div class="scan-top-bar">
+        <button class="scan-back" onclick="navigateTo('home')">
+          <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        </button>
+        <button class="scan-flash" id="flashBtn" onclick="toggleFlash()">
+          <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+        </button>
+      </div>
+      <div class="scan-viewport">
+        <div class="scan-frame">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <div class="scan-line"></div>
+        </div>
+        <div class="scan-hint" style="position:absolute;bottom:20px;left:0;right:0;">Placez la carte de visite dans le cadre</div>
+      </div>
+      <div class="scan-modes">
+        <button class="scan-mode-btn active" onclick="setScanMode(this)">Carte</button>
+        <button class="scan-mode-btn" onclick="setScanMode(this)">QR Code</button>
+        <button class="scan-mode-btn" onclick="setScanMode(this)">NFC</button>
+      </div>
+      <div class="scan-capture-btn">
+        <div class="capture-ring" onclick="simulateScan()">
+          <div class="capture-inner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== REVIEW ===================== -->
+  <div class="screen" id="review">
+    <div class="review-header">
+      <div class="review-nav">
+        <button class="review-back" onclick="navigateTo('home')">
+          <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          Retour
+        </button>
+      </div>
+      <h2>V&eacute;rification</h2>
+      <p>V&eacute;rifiez et compl&eacute;tez les informations</p>
+      <div class="review-badge">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+        OCR - 95% de confiance
+      </div>
+    </div>
+    <div class="review-form">
+      <div class="review-field">
+        <label>Pr&eacute;nom</label>
+        <input type="text" value="Karen">
+      </div>
+      <div class="review-field">
+        <label>Nom</label>
+        <input type="text" value="Ambassa">
+      </div>
+      <div class="review-field">
+        <label>Fonction</label>
+        <input type="text" value="CEO">
+      </div>
+      <div class="review-field">
+        <label>Soci&eacute;t&eacute;</label>
+        <input type="text" value="GreenTech Cameroon">
+      </div>
+      <div class="review-field">
+        <label>T&eacute;l&eacute;phone</label>
+        <input type="tel" value="+237 6 99 88 77 66">
+      </div>
+      <div class="review-field">
+        <label>Email</label>
+        <input type="email" value="karen@greentech.cm">
+      </div>
+      <div class="review-field">
+        <label>Source</label>
+        <input type="text" value="Salon Luxembourg 2026">
+      </div>
+      <div class="review-field">
+        <label>Projet</label>
+        <input type="text" value="Partenariat Tech">
+      </div>
+      <div class="review-field">
+        <label>Tags</label>
+        <div class="review-tags">
+          <button class="review-tag selected" onclick="toggleTag(this)">Tech</button>
+          <button class="review-tag selected" onclick="toggleTag(this)">CEO</button>
+          <button class="review-tag" onclick="toggleTag(this)">Investor</button>
+          <button class="review-tag" onclick="toggleTag(this)">Partner</button>
+          <button class="review-tag" onclick="toggleTag(this)">Event</button>
+          <button class="review-tag" onclick="toggleTag(this)">Priority</button>
+        </div>
+      </div>
+      <div class="review-field">
+        <label>Notes</label>
+        <textarea placeholder="Ajouter des notes...">Rencontr&eacute;e au salon Luxembourg. Int&eacute;ress&eacute;e par un partenariat.</textarea>
+      </div>
+      <!-- Quick Actions -->
+      <div style="margin-top:8px">
+        <label style="display:block;font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">Actions rapides</label>
+        <div class="quick-actions">
+          <button class="quick-action qa-call"><div class="qa-icon"><svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></div><span>Appeler</span></button>
+          <button class="quick-action qa-whatsapp"><div class="qa-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.811 0-3.49-.588-4.86-1.584l-.35-.21-2.79.83.83-2.79-.23-.36A7.963 7.963 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg></div><span>WhatsApp</span></button>
+          <button class="quick-action qa-email"><div class="qa-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div><span>Email</span></button>
+          <button class="quick-action qa-sms"><div class="qa-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg></div><span>SMS</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="review-actions">
+      <button class="btn btn-primary" onclick="saveContact()">Enregistrer</button>
+    </div>
+  </div>
+
+  <!-- ===================== CONTACTS ===================== -->
+  <div class="screen" id="contacts">
+    <div class="contacts-header">
+      <h2>Contacts</h2>
+      <div class="contacts-search">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" placeholder="Rechercher un contact..." id="searchInput" oninput="filterContacts()">
+      </div>
+    </div>
+    <div class="filter-chips">
+      <button class="filter-chip active" onclick="setFilter(this,'all')">Tous</button>
+      <button class="filter-chip" onclick="setFilter(this,'hot')">Hot</button>
+      <button class="filter-chip" onclick="setFilter(this,'warm')">Warm</button>
+      <button class="filter-chip" onclick="setFilter(this,'cold')">Cold</button>
+      <button class="filter-chip" onclick="setFilter(this,'tech')">Tech</button>
+      <button class="filter-chip" onclick="setFilter(this,'event')">Event</button>
+    </div>
+    <div class="contacts-list" id="contactsList">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <!-- ===================== CONTACT DETAIL ===================== -->
+  <div class="screen" id="contact-detail">
+    <div class="detail-hero">
+      <button class="detail-back" onclick="goBack()">
+        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <div class="detail-avatar-lg" style="background:linear-gradient(135deg,#E74C3C,#FF6B6B)">KA</div>
+      <div class="detail-name">Karen Ambassa</div>
+      <div class="detail-role">CEO - GreenTech Cameroon</div>
+      <span class="detail-status hot">&#9679; Hot Lead</span>
+    </div>
+    <div class="detail-actions-bar">
+      <button class="detail-action-btn" onclick="showToast('Appel en cours...')">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" style="fill:var(--success)"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></div>
+        <span>Appeler</span>
+      </button>
+      <button class="detail-action-btn" onclick="showToast('SMS envoy&eacute;')">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" style="fill:var(--primary)"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg></div>
+        <span>SMS</span>
+      </button>
+      <button class="detail-action-btn" onclick="showToast('WhatsApp ouvert')">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" style="fill:#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></div>
+        <span>WhatsApp</span>
+      </button>
+      <button class="detail-action-btn" onclick="showToast('Email ouvert')">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" style="fill:var(--warm)"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <span>Email</span>
+      </button>
+      <button class="detail-action-btn" onclick="showToast('Rappel programm&eacute;')">
+        <div class="icon-circle"><svg viewBox="0 0 24 24" style="fill:var(--accent)"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></div>
+        <span>Rappel</span>
+      </button>
+    </div>
+    <div class="detail-sections">
+      <div class="detail-section">
+        <h4>Informations</h4>
+        <div class="info-row"><span class="info-label">T&eacute;l&eacute;phone</span><span class="info-value">+237 6 99 88 77 66</span></div>
+        <div class="info-row"><span class="info-label">Email</span><span class="info-value">karen@greentech.cm</span></div>
+        <div class="info-row"><span class="info-label">Soci&eacute;t&eacute;</span><span class="info-value">GreenTech Cameroon</span></div>
+        <div class="info-row"><span class="info-label">Source</span><span class="info-value">Salon Luxembourg</span></div>
+        <div class="info-row"><span class="info-label">Projet</span><span class="info-value">Partenariat Tech</span></div>
+      </div>
+      <div class="detail-section">
+        <h4>Historique</h4>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--accent)"></div>
+          <div class="timeline-content">
+            <div class="timeline-text">Rencontre au Salon Luxembourg</div>
+            <div class="timeline-date">05 Avr 2026</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--success)"></div>
+          <div class="timeline-content">
+            <div class="timeline-text">Appel de suivi - 15 min</div>
+            <div class="timeline-date">06 Avr 2026</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--warm)"></div>
+          <div class="timeline-content">
+            <div class="timeline-text">Email de proposition envoy&eacute;</div>
+            <div class="timeline-date">06 Avr 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <h4>Notes</h4>
+        <p style="font-size:13px;color:var(--text-mid);line-height:1.6">Rencontr&eacute;e au salon Luxembourg. Tr&egrave;s int&eacute;ress&eacute;e par un partenariat technologique. Budget confirm&eacute;. Prochaine &eacute;tape : proposition commerciale d&eacute;taill&eacute;e.</p>
+      </div>
+      <div class="detail-section">
+        <h4>Prochaine action</h4>
+        <div style="display:flex;align-items:center;gap:12px;padding:8px 0">
+          <div style="width:44px;height:44px;border-radius:12px;background:rgba(212,175,55,0.1);display:flex;align-items:center;justify-content:center">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="var(--accent)"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--text-dark)">Envoyer proposition commerciale</div>
+            <div style="font-size:12px;color:var(--accent);font-weight:600;margin-top:2px">Demain - 10:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== REMINDERS ===================== -->
+  <div class="screen" id="reminders">
+    <div class="reminders-header">
+      <h2>Rappels</h2>
+      <p>Pilotez vos relances commerciales</p>
+    </div>
+    <div class="reminder-tabs">
+      <div class="reminder-tab active" onclick="setReminderTab(this)">
+        <div class="tab-num">3</div>
+        <div class="tab-label">Aujourd'hui</div>
+      </div>
+      <div class="reminder-tab overdue" onclick="setReminderTab(this)">
+        <div class="tab-num">2</div>
+        <div class="tab-label">En retard</div>
+      </div>
+      <div class="reminder-tab" onclick="setReminderTab(this)">
+        <div class="tab-num">5</div>
+        <div class="tab-label">Cette semaine</div>
+      </div>
+    </div>
+    <div class="reminders-list">
+      <div class="reminder-item urgent" onclick="navigateTo('contact-detail')">
+        <div class="reminder-avatar" style="background:linear-gradient(135deg,#E74C3C,#FF6B6B)">KA</div>
+        <div class="reminder-info">
+          <div class="reminder-name">Karen Ambassa</div>
+          <div class="reminder-desc">Envoyer proposition commerciale</div>
+        </div>
+        <span class="reminder-time urgent">10:00</span>
+      </div>
+      <div class="reminder-item soon" onclick="navigateTo('contact-detail')">
+        <div class="reminder-avatar" style="background:linear-gradient(135deg,#F39C12,#FFC048)">MI</div>
+        <div class="reminder-info">
+          <div class="reminder-name">Mike Investor</div>
+          <div class="reminder-desc">Relance apr&egrave;s meeting</div>
+        </div>
+        <span class="reminder-time soon">14:30</span>
+      </div>
+      <div class="reminder-item later" onclick="navigateTo('contact-detail')">
+        <div class="reminder-avatar" style="background:linear-gradient(135deg,var(--accent),var(--accent-light))">TM</div>
+        <div class="reminder-info">
+          <div class="reminder-name">Thomas Matouke</div>
+          <div class="reminder-desc">D&eacute;mo technique</div>
+        </div>
+        <span class="reminder-time later">17:00</span>
+      </div>
+      <div class="reminder-item urgent" onclick="navigateTo('contact-detail')">
+        <div class="reminder-avatar" style="background:linear-gradient(135deg,#8E44AD,#BB6BD9)">SN</div>
+        <div class="reminder-info">
+          <div class="reminder-name">Sophie Nguema</div>
+          <div class="reminder-desc">Suivi projet digital</div>
+        </div>
+        <span class="reminder-time urgent">En retard</span>
+      </div>
+      <div class="reminder-item urgent" onclick="navigateTo('contact-detail')">
+        <div class="reminder-avatar" style="background:linear-gradient(135deg,#2C3E50,#4A6FA5)">PO</div>
+        <div class="reminder-info">
+          <div class="reminder-name">Pierre Onana</div>
+          <div class="reminder-desc">Contrat &agrave; finaliser</div>
+        </div>
+        <span class="reminder-time urgent">En retard</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PROFILE ===================== -->
+  <div class="screen" id="profile">
+    <div class="profile-header">
+      <div class="profile-avatar">RB</div>
+      <div class="profile-name">R&eacute;gis Bouana</div>
+      <div class="profile-email">regis@debouana.com</div>
+      <div class="profile-stats">
+        <div class="profile-stat"><div class="num">47</div><div class="label">Contacts</div></div>
+        <div class="profile-stat"><div class="num">12</div><div class="label">Hot Leads</div></div>
+        <div class="profile-stat"><div class="num">95%</div><div class="label">Scan OK</div></div>
+      </div>
+    </div>
+    <div class="profile-menu">
+      <button class="menu-item">
+        <div class="menu-icon" style="background:rgba(11,60,93,0.08)"><svg viewBox="0 0 24 24" width="20" height="20" fill="var(--primary)"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+        <div class="menu-text"><h4>Mon Compte</h4><p>Modifier mes informations</p></div>
+        <svg viewBox="0 0 24 24" width="20" height="20" class="menu-arrow"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </button>
+      <button class="menu-item">
+        <div class="menu-icon" style="background:rgba(212,175,55,0.1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="var(--accent)"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+        <div class="menu-text"><h4>Notifications</h4><p>G&eacute;rer les alertes</p></div>
+        <svg viewBox="0 0 24 24" width="20" height="20" class="menu-arrow"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </button>
+      <button class="menu-item">
+        <div class="menu-icon" style="background:rgba(39,174,96,0.1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="var(--success)"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg></div>
+        <div class="menu-text"><h4>Synchronisation</h4><p>Cloud &amp; sauvegarde</p></div>
+        <svg viewBox="0 0 24 24" width="20" height="20" class="menu-arrow"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </button>
+      <button class="menu-item">
+        <div class="menu-icon" style="background:rgba(52,73,94,0.08)"><svg viewBox="0 0 24 24" width="20" height="20" fill="#34495E"><path d="M19 9l-7 7-7-7"/><path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg></div>
+        <div class="menu-text"><h4>Exporter</h4><p>CSV, CRM, contacts</p></div>
+        <svg viewBox="0 0 24 24" width="20" height="20" class="menu-arrow"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </button>
+      <button class="menu-item">
+        <div class="menu-icon" style="background:rgba(149,165,166,0.15)"><svg viewBox="0 0 24 24" width="20" height="20" fill="var(--cold)"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></div>
+        <div class="menu-text"><h4>Param&egrave;tres</h4><p>Pr&eacute;f&eacute;rences de l'app</p></div>
+        <svg viewBox="0 0 24 24" width="20" height="20" class="menu-arrow"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </button>
+      <button class="menu-item logout" onclick="navigateTo('login')">
+        <div class="menu-icon" style="background:rgba(231,76,60,0.1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="var(--hot)"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg></div>
+        <div class="menu-text"><h4>D&eacute;connexion</h4><p>Se d&eacute;connecter</p></div>
+        <svg viewBox="0 0 24 24" width="20" height="20" class="menu-arrow"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== BOTTOM NAV ===================== -->
+  <div class="bottom-nav" id="bottomNav" style="display:none">
+    <button class="nav-item active" onclick="navTo('home')" data-screen="home">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" onclick="navTo('contacts')" data-screen="contacts">
+      <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      <span>Contacts</span>
+    </button>
+    <div class="nav-scan" onclick="navTo('scan')">
+      <svg viewBox="0 0 24 24"><path d="M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6 8h1.5v1.5H13V13zm1.5 1.5H16V16h-1.5v-1.5zM16 13h1.5v1.5H16V13zm-3 3h1.5v1.5H13V16zm1.5 1.5H16V19h-1.5v-1.5zM16 16h1.5v1.5H16V16zm1.5-1.5H19V16h-1.5v-1.5zm0 3H19V19h-1.5v-1.5z"/></svg>
+    </div>
+    <button class="nav-item" onclick="navTo('reminders')" data-screen="reminders">
+      <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+      <span>Rappels</span>
+    </button>
+    <button class="nav-item" onclick="navTo('profile')" data-screen="profile">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <span>Profil</span>
+    </button>
+  </div>
+
+</div>
+
+<script>
+// ===================== DATA =====================
+const contactsData = [
+  {name:'Karen Ambassa',role:'CEO - GreenTech Cameroon',initials:'KA',color:'#E74C3C,#FF6B6B',status:'hot',tags:['Tech','CEO','Event']},
+  {name:'Mike Investor',role:'Partner - TechFund Africa',initials:'MI',color:'#F39C12,#FFC048',status:'warm',tags:['Finance','Partner']},
+  {name:'Thomas Matouke',role:'CTO - Digitech Solutions',initials:'TM',color:'#D4AF37,#E8CC6E',status:'hot',tags:['Tech','CTO']},
+  {name:'Sophie Nguema',role:'DG - MediaCorp Gabon',initials:'SN',color:'#8E44AD,#BB6BD9',status:'warm',tags:['Media','Event']},
+  {name:'Pierre Onana',role:'Dir. Commercial - SNCI',initials:'PO',color:'#2C3E50,#4A6FA5',status:'hot',tags:['B2B','Priority']},
+  {name:'Albright Munki',role:'Web Developer - De Bouana',initials:'AM',color:'#27AE60,#6DD5A0',status:'cold',tags:['Tech','Team']},
+  {name:'Sundar Pichai',role:'CEO - Google / Alphabet',initials:'SP',color:'#4285F4,#6DA3F7',status:'warm',tags:['Tech','CEO']},
+  {name:'Strive Masiyiwa',role:'Founder - Econet',initials:'SM',color:'#1ABC9C,#48D6B0',status:'cold',tags:['Telecom','Investor']},
+  {name:'Aiman Ezzat',role:'CEO - Capgemini',initials:'AE',color:'#34495E,#5D7B9D',status:'warm',tags:['Consulting','Tech']},
+  {name:'Youssouf Labarang',role:'Dir. IT - Ministère Finance',initials:'YL',color:'#E67E22,#F5A142',status:'hot',tags:['Gov','IT']},
+];
+
+let currentScreen = 'splash';
+let history = [];
+let currentFilter = 'all';
+
+// ===================== NAVIGATION =====================
+function navigateTo(screenId) {
+  const oldScreen = document.getElementById(currentScreen);
+  const newScreen = document.getElementById(screenId);
+  if (!oldScreen || !newScreen || currentScreen === screenId) return;
+
+  history.push(currentScreen);
+
+  oldScreen.classList.remove('active');
+  oldScreen.classList.add('slide-left');
+  setTimeout(() => oldScreen.classList.remove('slide-left'), 400);
+
+  newScreen.classList.add('active');
+  currentScreen = screenId;
+
+  updateNav(screenId);
+  updateStatusBar(screenId);
+  toggleBottomNav(screenId);
+}
+
+function goBack() {
+  if (history.length === 0) return;
+  const prevScreen = history.pop();
+  const oldScreen = document.getElementById(currentScreen);
+  const newScreen = document.getElementById(prevScreen);
+
+  oldScreen.classList.remove('active');
+  newScreen.classList.add('active');
+  currentScreen = prevScreen;
+
+  updateNav(prevScreen);
+  updateStatusBar(prevScreen);
+  toggleBottomNav(prevScreen);
+}
+
+function navTo(screenId) {
+  if (currentScreen === screenId) return;
+  const oldScreen = document.getElementById(currentScreen);
+  const newScreen = document.getElementById(screenId);
+
+  history = ['home'];
+  oldScreen.classList.remove('active');
+  newScreen.classList.add('active');
+  currentScreen = screenId;
+
+  updateNav(screenId);
+  updateStatusBar(screenId);
+}
+
+function updateNav(screenId) {
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.toggle('active', item.dataset.screen === screenId);
+  });
+}
+
+function updateStatusBar(screenId) {
+  const bar = document.getElementById('statusBar');
+  if (['splash','login','scan'].includes(screenId)) {
+    bar.classList.remove('dark');
+  } else {
+    bar.classList.add('dark');
+  }
+}
+
+function toggleBottomNav(screenId) {
+  const nav = document.getElementById('bottomNav');
+  const showNav = ['home','contacts','reminders','profile'].includes(screenId);
+  nav.style.display = showNav ? 'flex' : 'none';
+}
+
+// ===================== SPLASH AUTO =====================
+setTimeout(() => navigateTo('login'), 2500);
+
+// ===================== SCAN =====================
+function setScanMode(btn) {
+  document.querySelectorAll('.scan-mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function toggleFlash() {
+  const btn = document.getElementById('flashBtn');
+  btn.style.background = btn.style.background ? '' : 'rgba(212,175,55,0.3)';
+}
+
+function simulateScan() {
+  const inner = document.querySelector('.capture-inner');
+  inner.style.background = 'var(--success)';
+  showToast('Carte detect\u00e9e !');
+
+  setTimeout(() => {
+    inner.style.background = 'var(--accent)';
+    navigateTo('review');
+  }, 1200);
+}
+
+// ===================== REVIEW =====================
+function toggleTag(tag) {
+  tag.classList.toggle('selected');
+}
+
+function saveContact() {
+  showToast('Contact sauvegard\u00e9 avec succ\u00e8s !');
+  setTimeout(() => navigateTo('home'), 1000);
+}
+
+// ===================== CONTACTS =====================
+function renderContacts(filter) {
+  const list = document.getElementById('contactsList');
+  const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
+
+  let filtered = contactsData;
+  if (filter && filter !== 'all') {
+    filtered = filtered.filter(c =>
+      c.status === filter || c.tags.some(t => t.toLowerCase() === filter)
+    );
+  }
+  if (search) {
+    filtered = filtered.filter(c =>
+      c.name.toLowerCase().includes(search) ||
+      c.role.toLowerCase().includes(search) ||
+      c.tags.some(t => t.toLowerCase().includes(search))
+    );
+  }
+
+  list.innerHTML = filtered.map(c => `
+    <div class="contact-item" onclick="navigateTo('contact-detail')">
+      <div class="contact-avatar" style="background:linear-gradient(135deg,${c.color})">${c.initials}</div>
+      <div class="contact-info">
+        <div class="contact-name">${c.name}</div>
+        <div class="contact-role">${c.role}</div>
+        <div class="contact-tags">
+          <span class="contact-tag badge-${c.status}">${c.status.toUpperCase()}</span>
+          ${c.tags.slice(0,2).map(t => `<span class="contact-tag" style="background:rgba(11,60,93,0.06);color:var(--primary)">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="contact-actions-mini">
+        <button class="call-btn" onclick="event.stopPropagation();showToast('Appel en cours...')"><svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></button>
+        <button class="msg-btn" onclick="event.stopPropagation();showToast('WhatsApp ouvert')"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setFilter(chip, filter) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  currentFilter = filter;
+  renderContacts(filter);
+}
+
+function filterContacts() {
+  renderContacts(currentFilter);
+}
+
+// ===================== REMINDERS =====================
+function setReminderTab(tab) {
+  document.querySelectorAll('.reminder-tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+}
+
+// ===================== TOAST =====================
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ===================== TIME =====================
+function updateTime() {
+  const now = new Date();
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+  document.querySelector('.status-bar .time').textContent = h + ':' + m;
+}
+updateTime();
+setInterval(updateTime, 60000);
+
+// ===================== INIT =====================
+renderContacts('all');
+</script>
+
+</body>
+</html>

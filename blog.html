@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — De Bouana | Insights IT & Digital Luxembourg</title>
+  <meta name="description" content="Guides pratiques, tendances IT et actualités pour les décideurs luxembourgeois. Microsoft 365, cybersécurité, transformation digitale.">
+  <meta name="keywords" content="blog IT Luxembourg, cybersécurité PME, Microsoft Copilot, IT externalisé Luxembourg, transformation digitale">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Blog — De Bouana | Insights IT & Digital Luxembourg">
+  <meta property="og:description" content="Guides pratiques, tendances IT et actualités pour les décideurs luxembourgeois.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.debouana.lu/blog">
+  <meta property="og:locale" content="fr_LU">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔷</text></svg>">
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader">
+  <div class="preloader-logo">
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <path class="logo-path" d="M30 20 L30 100 Q55 100 65 80 Q75 60 55 50 Q75 40 65 20 L30 20" fill="none" stroke="#0028C8" stroke-width="3"/>
+      <path class="logo-path" d="M60 20 L90 20 Q110 20 110 50 L110 70 Q110 100 90 100 L60 100" fill="none" stroke="#88A804" stroke-width="3" style="animation-delay: 0.3s"/>
+      <line class="logo-path" x1="55" y1="60" x2="65" y2="60" stroke="#ffffff" stroke-width="2" style="animation-delay: 0.6s"/>
+    </svg>
+  </div>
+  <div class="preloader-text">Digital Business Partner</div>
+</div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-text">
+        De Bouana
+        <span>Digital Business Partner</span>
+      </div>
+    </a>
+
+    <div class="nav-menu">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="about.html" class="nav-link">A propos</a>
+
+      <div class="nav-dropdown">
+        <a href="services.html" class="nav-link nav-dropdown-trigger">
+          Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="nav-dropdown-menu">
+          <a href="service-outsourced-it.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Support IT Externalisé</h4><p>Gestion complète de votre infrastructure</p></div>
+          </a>
+          <a href="service-digital-transformation.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Transformation Digitale</h4><p>CRM, automatisation, stratégie cloud</p></div>
+          </a>
+          <a href="service-application-development.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Développement d'Applications</h4><p>Web & mobile sur mesure</p></div>
+          </a>
+          <a href="service-website-creation.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Création de Sites Web & SEO</h4><p>Sites performants et bien référencés</p></div>
+          </a>
+          <a href="service-it-security.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Sécurité IT</h4><p>Cybersécurité, conformité RGPD</p></div>
+          </a>
+          <a href="service-digital-marketing.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Digital Marketing</h4><p>Réseaux sociaux, publicité, stratégie</p></div>
+          </a>
+          <a href="service-data-analysis.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Data Analysis</h4><p>BI, tableaux de bord, reporting</p></div>
+          </a>
+          <a href="service-graphic-design.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Graphic Design</h4><p>UX/UI, identité visuelle</p></div>
+          </a>
+        </div>
+      </div>
+
+      <a href="projects.html" class="nav-link">Projets</a>
+      <a href="catalogue.html" class="nav-link">Catalogue</a>
+      <a href="blog.html" class="nav-link active">Blog</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+
+      <a href="quote.html" class="nav-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Devis Gratuit
+      </a>
+    </div>
+
+    <div class="nav-toggle">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== PAGE HERO ==================== -->
+<section class="page-hero">
+  <div class="container">
+    <div class="fade-in">
+      <div class="badge" style="background: rgba(255,255,255,0.1); color: #A4C416;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Blog & Insights
+      </div>
+      <h1>Notre <span class="text-gradient">blog expert</span></h1>
+      <p style="color: rgba(255,255,255,0.7); font-size: 1.25rem; max-width: 600px;">Guides pratiques, tendances IT et actualités pour les décideurs et PME luxembourgeois.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BLOG GRID ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="blog-grid">
+
+      <!-- Card 1: Microsoft Copilot -->
+      <article class="blog-card fade-in stagger-1">
+        <div class="blog-card-image">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=300&fit=crop" alt="Microsoft Copilot AI interface" loading="lazy">
+          <span class="blog-tag">Microsoft 365</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span>Avril 2026</span>
+            <span>8 min de lecture</span>
+          </div>
+          <h3>Microsoft Copilot au Luxembourg : guide complet pour PME</h3>
+          <p>Découvrez comment Microsoft Copilot transforme concrètement la productivité des PME luxembourgeoises. Guide pratique et retours d'expérience.</p>
+          <a href="blog-copilot.html" class="read-more">
+            Lire l'article
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2: Cybersécurité -->
+      <article class="blog-card fade-in stagger-2">
+        <div class="blog-card-image">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=300&fit=crop" alt="Cybersecurity protection shield" loading="lazy">
+          <span class="blog-tag">Cybersécurité</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span>Avril 2026</span>
+            <span>10 min de lecture</span>
+          </div>
+          <h3>Cybersécurité PME Luxembourg 2026 : menaces et protections</h3>
+          <p>Les menaces réelles et les protections concrètes. Les 7 actions prioritaires pour les PME luxembourgeoises face aux cyberattaques.</p>
+          <a href="blog-cybersecurity.html" class="read-more">
+            Lire l'article
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3: IT externalisé -->
+      <article class="blog-card fade-in stagger-3">
+        <div class="blog-card-image">
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&h=300&fit=crop" alt="IT outsourcing team collaboration" loading="lazy">
+          <span class="blog-tag">IT Management</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span>Avril 2026</span>
+            <span>12 min de lecture</span>
+          </div>
+          <h3>IT externalisé au Luxembourg : guide complet 2026</h3>
+          <p>Faut-il externaliser son IT ou recruter en interne ? Analyse des coûts, avantages et risques pour les PME luxembourgeoises.</p>
+          <a href="blog-it-outsourcing.html" class="read-more">
+            Lire l'article
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 4: Luxembourg multilingue -->
+      <article class="blog-card fade-in stagger-1">
+        <div class="blog-card-image">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&h=300&fit=crop" alt="Multilingual team collaboration" loading="lazy">
+          <span class="blog-tag">Microsoft 365</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span>Avril 2026</span>
+            <span>7 min de lecture</span>
+          </div>
+          <h3>Luxembourg multilingue & IT : configurer Microsoft 365 en 4 langues</h3>
+          <p>Comment configurer Microsoft 365 pour exploiter le multilinguisme luxembourgeois. Teams, Outlook, SharePoint en FR, DE, EN et LU.</p>
+          <a href="blog-multilingual.html" class="read-more">
+            Lire l'article
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Parlons de votre projet
+      </div>
+      <h2 style="color: var(--white);">Besoin d'un <span class="text-gradient">accompagnement IT</span> ?</h2>
+      <p style="color: rgba(255,255,255,0.7);">Nos experts sont disponibles pour répondre à vos questions et vous proposer un audit gratuit de votre infrastructure.</p>
+      <div style="margin-top: 2rem;">
+        <a href="contact.html" class="btn btn-accent btn-lg">
+          Contactez-nous
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo-text" style="font-size: 1.5rem;">
+          De Bouana
+          <span>Digital Business Partner</span>
+        </div>
+        <p>Votre partenaire IT de confiance au Luxembourg. Solutions premium de support IT, transformation digitale, cybersécurité et développement.</p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/de-bouana" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://www.facebook.com/DeBouana" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/debouana" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="service-outsourced-it.html">Support IT Externalisé</a>
+        <a href="service-digital-transformation.html">Transformation Digitale</a>
+        <a href="service-application-development.html">Développement d'Applications</a>
+        <a href="service-website-creation.html">Création de Sites Web</a>
+        <a href="service-it-security.html">Sécurité IT</a>
+        <a href="service-digital-marketing.html">Digital Marketing</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Entreprise</h4>
+        <a href="about.html">A propos</a>
+        <a href="projects.html">Projets</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="blog.html">Blog</a>
+        <a href="careers.html">Carrières</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+352621469018">+352 621 469 018</a>
+        <a href="mailto:contact@debouana.lu">contact@debouana.lu</a>
+        <a>7 Am Brill, L-8562<br>Schweich, Luxembourg</a>
+        <a href="https://maps.google.com" target="_blank" rel="noopener">Voir sur Google Maps</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 De Bouana SARL. Tous droits réservés.</p>
+      <div>
+        <a href="#">Mentions légales</a> &middot; <a href="#">Politique de confidentialité</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button class="scroll-top" aria-label="Retour en haut">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+</body>
+</html>

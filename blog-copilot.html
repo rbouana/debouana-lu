@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microsoft Copilot au Luxembourg : guide complet pour PME — De Bouana</title>
+  <meta name="description" content="Découvrez comment Microsoft Copilot transforme la productivité des PME luxembourgeoises. 5 cas d'usage concrets, ROI, déploiement sécurisé par De Bouana.">
+  <meta name="keywords" content="Microsoft Copilot Luxembourg, Copilot PME, IA Microsoft 365, productivité entreprise Luxembourg, De Bouana">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Microsoft Copilot au Luxembourg : guide complet pour PME">
+  <meta property="og:description" content="5 cas d'usage concrets de Copilot pour les PME luxembourgeoises. ROI positif dès le mois 2.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.debouana.lu/blog-copilot">
+  <meta property="og:locale" content="fr_LU">
+  <meta property="article:published_time" content="2026-04-01">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔷</text></svg>">
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+<div class="reading-progress"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- Navigation -->
+<nav class="navbar scrolled">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-text">
+        De Bouana
+        <span>Digital Business Partner</span>
+      </div>
+    </a>
+
+    <div class="nav-menu">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="about.html" class="nav-link">A propos</a>
+
+      <div class="nav-dropdown">
+        <a href="services.html" class="nav-link nav-dropdown-trigger">
+          Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+        <div class="nav-dropdown-menu">
+          <a href="service-outsourced-it.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Support IT Externalisé</h4><p>Gestion complète de votre infrastructure</p></div>
+          </a>
+          <a href="service-digital-transformation.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Transformation Digitale</h4><p>CRM, automatisation, stratégie cloud</p></div>
+          </a>
+          <a href="service-application-development.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Développement d'Applications</h4><p>Web & mobile sur mesure</p></div>
+          </a>
+          <a href="service-website-creation.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Création de Sites Web & SEO</h4><p>Sites performants et bien référencés</p></div>
+          </a>
+          <a href="service-it-security.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Sécurité IT</h4><p>Cybersécurité, conformité RGPD</p></div>
+          </a>
+          <a href="service-digital-marketing.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Digital Marketing</h4><p>Réseaux sociaux, publicité, stratégie</p></div>
+          </a>
+          <a href="service-data-analysis.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Data Analysis</h4><p>BI, tableaux de bord, reporting</p></div>
+          </a>
+          <a href="service-graphic-design.html" class="dropdown-item">
+            <div class="dropdown-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+            </div>
+            <div class="dropdown-text"><h4>Graphic Design</h4><p>UX/UI, identité visuelle</p></div>
+          </a>
+        </div>
+      </div>
+
+      <a href="projects.html" class="nav-link">Projets</a>
+      <a href="catalogue.html" class="nav-link">Catalogue</a>
+      <a href="blog.html" class="nav-link active">Blog</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+
+      <a href="quote.html" class="nav-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Devis Gratuit
+      </a>
+    </div>
+
+    <div class="nav-toggle">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== ARTICLE HERO ==================== -->
+<div class="article-hero">
+  <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop" alt="Microsoft Copilot AI assistant interface">
+  <div class="article-hero-overlay">
+    <div class="container">
+      <span class="blog-tag" style="margin-bottom: 1rem; display: inline-block;">Microsoft 365</span>
+      <h1 style="color: var(--white); font-size: clamp(1.75rem, 4vw, 2.75rem);">Microsoft Copilot au Luxembourg : guide complet pour PME</h1>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ARTICLE CONTENT ==================== -->
+<div class="article-content fade-in">
+  <div class="article-meta">
+    <span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -3px; margin-right: 4px;"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Avril 2026
+    </span>
+    <span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -3px; margin-right: 4px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      8 min de lecture
+    </span>
+    <span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -3px; margin-right: 4px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      De Bouana Luxembourg
+    </span>
+  </div>
+
+  <p>L'intelligence artificielle n'est plus un concept futuriste. Avec <strong>Microsoft Copilot</strong>, elle s'intègre directement dans les outils que vous utilisez chaque jour : Word, Excel, PowerPoint, Outlook, Teams et SharePoint. Pour les PME luxembourgeoises, c'est une opportunité concrète de gagner en productivité sans révolutionner leurs habitudes de travail.</p>
+
+  <h2>Qu'est-ce que Microsoft Copilot ?</h2>
+
+  <p>Microsoft Copilot est un <strong>assistant IA intégré à Microsoft 365</strong>. Il utilise la technologie GPT-4 d'OpenAI, combinée aux données de votre entreprise (emails, documents, réunions), pour générer du contenu, analyser des données et automatiser des tâches répétitives.</p>
+
+  <p>Contrairement aux outils IA grand public, Copilot fonctionne <strong>dans le périmètre sécurisé de votre tenant Microsoft 365</strong>. Vos données restent protégées et ne sont pas utilisées pour entraîner les modèles IA.</p>
+
+  <h2>5 cas d'usage concrets pour les PME luxembourgeoises</h2>
+
+  <h3>1. Rédaction d'emails multilingues</h3>
+  <p>Au Luxembourg, la communication professionnelle jongle entre le français, l'allemand, l'anglais et le luxembourgeois. Copilot dans Outlook vous permet de rédiger un email en français et de le traduire instantanément en allemand ou en anglais, en conservant le ton professionnel adapté à chaque langue. Résultat : des communications plus fluides avec vos clients et partenaires internationaux.</p>
+
+  <h3>2. Résumés de réunions Teams</h3>
+  <p>Combien de réunions Teams se terminent sans compte-rendu ? Copilot génère automatiquement un résumé structuré de vos réunions : points clés discutés, décisions prises, actions à suivre avec responsables et échéances. Plus besoin de prendre des notes frénétiquement pendant les calls.</p>
+
+  <h3>3. Génération de rapports et présentations</h3>
+  <p>Transformez un document Word de 20 pages en une présentation PowerPoint percutante en quelques secondes. Copilot analyse votre contenu, extrait les points essentiels et crée des slides professionnelles avec une mise en forme cohérente. Idéal pour préparer vos présentations clients ou rapports trimestriels.</p>
+
+  <h3>4. Analyse de données Excel</h3>
+  <p>Posez des questions en langage naturel à vos fichiers Excel : "Quel est le chiffre d'affaires par client sur les 6 derniers mois ?" ou "Montre-moi la tendance des ventes par région". Copilot génère les formules, crée les graphiques et identifie les tendances sans que vous ayez besoin de maîtriser les formules complexes.</p>
+
+  <h3>5. Recherche intelligente dans SharePoint</h3>
+  <p>Retrouvez instantanément l'information dans votre intranet. Au lieu de naviguer dans des dizaines de dossiers, demandez simplement : "Trouve-moi la dernière version de la politique RH" ou "Quels sont les contrats qui arrivent à échéance ce trimestre ?". Copilot parcourt vos documents SharePoint et vous donne la réponse en quelques secondes.</p>
+
+  <h2>Coût et retour sur investissement</h2>
+
+  <p>Microsoft Copilot est proposé à <strong>30 EUR par utilisateur et par mois</strong> (licence Copilot pour Microsoft 365). Pour une PME de 20 collaborateurs, cela représente 600 EUR/mois.</p>
+
+  <p>Les études Microsoft et les retours de nos clients montrent un gain de productivité moyen de <strong>1h10 par collaborateur par jour</strong>. En valorisant ce temps à un coût horaire moyen luxembourgeois, le <strong>ROI devient positif dès le deuxième mois</strong> de déploiement.</p>
+
+  <ul>
+    <li>Gain moyen de 30% sur la rédaction d'emails</li>
+    <li>Réduction de 50% du temps de préparation des présentations</li>
+    <li>Résumés de réunion automatiques : économie de 20 min par réunion</li>
+    <li>Analyse de données : de 2h à 10 minutes pour un rapport Excel</li>
+    <li>Recherche documentaire : de 15 min à 30 secondes</li>
+  </ul>
+
+  <h2>Comment De Bouana déploie Copilot en toute sécurité</h2>
+
+  <p>Le déploiement de Copilot ne se résume pas à activer des licences. Un déploiement mal préparé peut exposer des données sensibles ou décevoir les utilisateurs. Voici notre méthodologie éprouvée :</p>
+
+  <h3>Phase 1 : Audit des permissions</h3>
+  <p>Avant d'activer Copilot, nous auditons les permissions de votre environnement Microsoft 365. Copilot accède aux mêmes données que l'utilisateur : si un collaborateur a accès à des fichiers qu'il ne devrait pas voir, Copilot les exploitera aussi. Nous corrigeons les permissions excessives et mettons en place une gouvernance des données solide.</p>
+
+  <h3>Phase 2 : Déploiement contrôlé</h3>
+  <p>Nous recommandons un <strong>déploiement pilote sur 5 utilisateurs clés</strong> : un manager, un commercial, un assistant administratif, un responsable RH et un profil technique. Cette approche permet de tester Copilot sur des cas d'usage variés et d'identifier les bénéfices concrets avant un déploiement global.</p>
+
+  <h3>Phase 3 : Formation personnalisée</h3>
+  <p>La puissance de Copilot dépend de la qualité des prompts. Nous formons vos équipes à formuler des demandes précises et efficaces. Nos sessions de formation incluent des exercices pratiques adaptés à votre secteur d'activité et à vos processus métier.</p>
+
+  <h3>Phase 4 : Mesure et optimisation</h3>
+  <p>Nous mettons en place des indicateurs de performance : taux d'adoption, temps gagné par tâche, satisfaction utilisateur. Un point mensuel permet d'ajuster la stratégie et d'étendre progressivement l'usage de Copilot à de nouvelles équipes et cas d'usage.</p>
+
+  <h2>Notre recommandation : le pilote 5 utilisateurs</h2>
+
+  <p>Ne déployez pas Copilot sur l'ensemble de votre entreprise du jour au lendemain. Commencez par un pilote de 4 à 6 semaines avec 5 utilisateurs stratégiques. Ce pilote permet de :</p>
+
+  <ul>
+    <li>Valider les cas d'usage les plus impactants pour votre activité</li>
+    <li>Mesurer le ROI réel avant d'investir pour toute l'entreprise</li>
+    <li>Identifier et résoudre les problèmes de permissions en amont</li>
+    <li>Former des "champions" internes qui accompagneront le déploiement global</li>
+    <li>Ajuster la stratégie en fonction des retours terrain</li>
+  </ul>
+
+  <p>Le pilote est la clé d'un déploiement réussi. Il transforme un investissement technologique en un véritable levier de productivité.</p>
+
+  <!-- CTA -->
+  <div style="background: var(--light-blue); border-radius: var(--radius-lg); padding: 2.5rem; margin-top: 3rem; text-align: center;">
+    <h3 style="margin-top: 0;">Prêt à déployer Copilot dans votre entreprise ?</h3>
+    <p style="margin-bottom: 1.5rem;">Contactez De Bouana pour un audit gratuit de votre environnement Microsoft 365 et une démonstration personnalisée de Copilot.</p>
+    <a href="contact.html" class="btn btn-primary btn-lg">
+      Demander un audit gratuit
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ==================== RELATED ARTICLES ==================== -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>Articles <span class="text-gradient">associés</span></h2>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card fade-in stagger-1">
+        <div class="blog-card-image">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&h=300&fit=crop" alt="Multilingual team collaboration" loading="lazy">
+          <span class="blog-tag">Microsoft 365</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span>Avril 2026</span>
+            <span>7 min de lecture</span>
+          </div>
+          <h3>Luxembourg multilingue & IT : configurer Microsoft 365 en 4 langues</h3>
+          <p>Comment configurer Microsoft 365 pour exploiter le multilinguisme luxembourgeois. Teams, Outlook, SharePoint en FR, DE, EN et LU.</p>
+          <a href="blog-multilingual.html" class="read-more">
+            Lire l'article
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="blog-card fade-in stagger-2">
+        <div class="blog-card-image">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&h=300&fit=crop" alt="Cybersecurity protection shield" loading="lazy">
+          <span class="blog-tag">Cybersécurité</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span>Avril 2026</span>
+            <span>10 min de lecture</span>
+          </div>
+          <h3>Cybersécurité PME Luxembourg 2026 : menaces et protections</h3>
+          <p>Les menaces réelles et les protections concrètes. Les 7 actions prioritaires pour les PME luxembourgeoises.</p>
+          <a href="blog-cybersecurity.html" class="read-more">
+            Lire l'article
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="blog-card fade-in stagger-3">
+        <div class="blog-card-image">
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&h=300&fit=crop" alt="IT outsourcing team collaboration" loading="lazy">
+          <span class="blog-tag">IT Management</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span>Avril 2026</span>
+            <span>12 min de lecture</span>
+          </div>
+          <h3>IT externalisé au Luxembourg : guide complet 2026</h3>
+          <p>Faut-il externaliser son IT ou recruter en interne ? Analyse des coûts réels pour les PME luxembourgeoises.</p>
+          <a href="blog-it-outsourcing.html" class="read-more">
+            Lire l'article
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo-text" style="font-size: 1.5rem;">
+          De Bouana
+          <span>Digital Business Partner</span>
+        </div>
+        <p>Votre partenaire IT de confiance au Luxembourg. Solutions premium de support IT, transformation digitale, cybersécurité et développement.</p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/de-bouana" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://www.facebook.com/DeBouana" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/debouana" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="service-outsourced-it.html">Support IT Externalisé</a>
+        <a href="service-digital-transformation.html">Transformation Digitale</a>
+        <a href="service-application-development.html">Développement d'Applications</a>
+        <a href="service-website-creation.html">Création de Sites Web</a>
+        <a href="service-it-security.html">Sécurité IT</a>
+        <a href="service-digital-marketing.html">Digital Marketing</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Entreprise</h4>
+        <a href="about.html">A propos</a>
+        <a href="projects.html">Projets</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="blog.html">Blog</a>
+        <a href="careers.html">Carrières</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+352621469018">+352 621 469 018</a>
+        <a href="mailto:contact@debouana.lu">contact@debouana.lu</a>
+        <a>7 Am Brill, L-8562<br>Schweich, Luxembourg</a>
+        <a href="https://maps.google.com" target="_blank" rel="noopener">Voir sur Google Maps</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 De Bouana SARL. Tous droits réservés.</p>
+      <div>
+        <a href="#">Mentions légales</a> &middot; <a href="#">Politique de confidentialité</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button class="scroll-top" aria-label="Retour en haut">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+</body>
+</html>
